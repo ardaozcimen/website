@@ -10,6 +10,7 @@
         <li class="menu-title">Hakkımızda</li>
         <li><a href="<?= BASE_URL ?>hakkimizda.php">Doktor Özgeçmişi</a></li>
         <li><a href="<?= BASE_URL ?>blog.php">Blog Yazıları</a></li>
+        <li><a href="<?= BASE_URL ?>haberler.php">Haberler</a></li>
         
         <li class="menu-title">Kısırlık Nedenleri</li>
         <li class="sub-menu-title">Kadına Bağlı Kısırlık Nedenleri</li>

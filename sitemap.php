@@ -38,6 +38,11 @@ addUrl('blog', $today, 'daily', '0.9');
 addUrl('bebeklerimiz', $today, 'monthly', '0.8');
 addUrl('sss', $today, 'monthly', '0.8');
 addUrl('iletisim', $today, 'monthly', '0.9');
+addUrl('laboratuvarlarimiz', $today, 'monthly', '0.8');
+addUrl('novafertile-gelirken', $today, 'monthly', '0.8');
+addUrl('kvkk-ve-gizlilik-politikasi', $today, 'yearly', '0.5');
+addUrl('kisisel-verilerin-islenmesi-aydinlatma-metni', $today, 'yearly', '0.5');
+addUrl('kvkk-basvuru-formu', $today, 'yearly', '0.5');
 
 // Detay Pages (Treatments / Causes) - Dynamically fetched from database
 try {

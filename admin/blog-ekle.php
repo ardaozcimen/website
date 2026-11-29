@@ -90,8 +90,8 @@ if (isset($_POST['kaydet'])) {
         }
 
         // Veritabanına Kaydetme (slug ile birlikte)
-        $stmt = $db->prepare("INSERT INTO blogs (title, slug, content, seo_title, seo_description, image_url) VALUES (?, ?, ?, ?, ?, ?)");
-        $stmt->execute([$title, $slug, $content, $seo_title, $seo_description, $image_path]);
+        $stmt = $db->prepare("INSERT INTO blogs (title, slug, content, seo_title, seo_description, image_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)");
+        $stmt->execute([$title, $slug, $content, $seo_title, $seo_description, $image_path, date('Y-m-d H:i:s')]);
         
         header('Location: index.php');
         exit;

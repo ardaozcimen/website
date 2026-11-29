@@ -1,10 +1,11 @@
 # Şifre ve anahtarların durduğu dosya — asla GitHub'a gönderilmez
 config.php
 
-# Veritabanı dökümleri ve yerel veritabanları (hasta yorumları, admin bilgileri içerebilir)
+# Veritabanı dökümleri ve veritabanı dosyaları (hasta/randevu/admin bilgileri içerebilir)
 *.sql
 *.sql.gz
-db/*.db
+*.sql.zip
+*.db
 *.sqlite
 
 # Site arşivleri / yedekler (içlerinde şifreli dosyaların kopyası olabilir)
@@ -20,6 +21,7 @@ db/*.db
 
 # macOS
 .DS_Store
+__MACOSX/
 
 # Editör / Python
 __pycache__/

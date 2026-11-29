@@ -3,5 +3,23 @@ Disallow: /admin/
 Disallow: /api/
 Disallow: /db/
 Disallow: /includes/
+Allow: /llms.txt
+Allow: /ai.txt
 
-Sitemap: https://konyatupbebek.com/sitemap.xml
+# Encourage AI Crawlers to read our AI context files
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://www.konyatupbebek.com/sitemap.xml

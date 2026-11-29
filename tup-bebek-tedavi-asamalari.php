@@ -29,7 +29,7 @@ include 'includes/sidebar.php';
                 <h2 style="color: var(--primary-color); font-size: 32px; margin-top: 0; margin-bottom: 20px;">Tüp Bebek Tedavisi Nasıl Yapılır? (Adım Adım Aşamalar)</h2>
                 
                 <p style="color: #333; font-size: 18px; line-height: 1.8; margin-bottom: 20px;">
-                    Çocuk sahibi olma hayali kuran çiftler için tüp bebek (IVF) tedavisi, umut verici ve bilimsel olarak en yüksek başarı oranına sahip yöntemlerden biridir. <strong>Konya Novafertil Tüp Bebek Merkezi'nde</strong>, tecrübeli uzmanımız <strong>Op. Dr. Necati Özçimen</strong> liderliğinde tüp bebek süreci, tamamen size özel (bireyselleştirilmiş) bir yaklaşımla ve büyük bir titizlikle yürütülür. Tüp bebek süreci karmaşık görünse de, adım adım planlandığında hastalarımız için son derece konforlu bir yolculuğa dönüşmektedir. İşte halk arasında en çok merak edilen tüp bebek tedavi aşamalarının detayları:
+                    Çocuk sahibi olma hayali kuran çiftler için tüp bebek (IVF) tedavisi, umut verici ve bilimsel olarak en yüksek başarı oranına sahip yöntemlerden biridir. <strong>Konya Novafertil Tüp Bebek Merkezi'nde</strong>, tecrübeli uzmanımız <strong>Op. Dr. Necati Özçimen</strong> liderliğinde tüp bebek süreci, tamamen size özel (bireyselleştirilmiş) bir yaklaşımla planlanır. Tüp bebek süreci karmaşık görünse de, adım adım planlandığında hastalarımız için son derece konforlu bir yolculuğa dönüşmektedir. İşte halk arasında en çok merak edilen tüp bebek tedavi aşamalarının detayları:
                 </p>
 
                 <!-- Aşama 1 -->

@@ -14,8 +14,8 @@ include 'includes/sidebar.php';
 </div>
 
     <div class="hero-content">
-        <h2>Tüp Bebekte</h2>
-        <h3>Bilimsel Yaklaşımla Sağlıklı Başlangıçlar</h3>
+        <h2 class="hero-subtitle">Tüp Bebekte</h2>
+        <h1 class="hero-title">Bilimsel Yaklaşımla Sağlıklı Başlangıçlar</h1>
         <p>Deneyimli kadromuzla sağlıklı gebelik süreçleri için yanınızdayız. Aile mutluluğunuza katkıda bulunmak için buradayız.</p>
         
         <div class="hero-buttons">
@@ -103,7 +103,6 @@ document.addEventListener("DOMContentLoaded", function() {
 <section id="tup-bebek-asama" class="section-padding bg-white">
     <div class="container">
         <h2 class="section-title"><a href="tup-bebek-tedavi-asamalari.php" style="color: inherit; text-decoration: none;">Adım Adım Tüp Bebek Tedavi Süreci</a></h2>
-        <p class="section-subtitle">Op. Dr. Necati Özçimen yönetimindeki kliniğimizde, tüp bebek (IVF) ve mikroenjeksiyon (ICSI) süreçleri bilimsel standartlarda titizlikle yürütülür.</p>
         
         <style>
         .process-grid {

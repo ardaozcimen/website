@@ -24,8 +24,21 @@ if (isset($_POST['reset_request'])) {
         $expires = date('Y-m-d H:i:s', strtotime('+1 hour'));
 
         // Veritabanına kaydet
-        $updateStmt = $db->prepare("UPDATE admins SET reset_token = ?, reset_expires = ? WHERE id = ?");
-        $updateStmt->execute([$token, $expires, $admin['id']]);
+        try {
+            $updateStmt = $db->prepare("UPDATE admins SET reset_token = ?, reset_expires = ? WHERE id = ?");
+            $updateStmt->execute([$token, $expires, $admin['id']]);
+        } catch (PDOException $e) {
+            // Eğer sütunlar yoksa ekle ve tekrar dene
+            try {
+                $db->exec("ALTER TABLE admins ADD COLUMN reset_token VARCHAR(255) DEFAULT NULL");
+                $db->exec("ALTER TABLE admins ADD COLUMN reset_expires DATETIME DEFAULT NULL");
+                
+                $updateStmt = $db->prepare("UPDATE admins SET reset_token = ?, reset_expires = ? WHERE id = ?");
+                $updateStmt->execute([$token, $expires, $admin['id']]);
+            } catch (PDOException $ex) {
+                die("Kritik Veritabanı Hatası (Sütunlar eklenemedi): " . $ex->getMessage());
+            }
+        }
 
         // PHPMailer Entegrasyonu
         require_once '../includes/PHPMailer/Exception.php';

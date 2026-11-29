@@ -24,3 +24,6 @@ define('WEBHOOK_API_KEY', 'BURAYA_UZUN_RASTGELE_BIR_ANAHTAR');
 
 // admin/api.php için anahtar
 define('ADMIN_API_KEY', 'BURAYA_BASKA_UZUN_RASTGELE_BIR_ANAHTAR');
+
+// KVKK başvuru formundaki Google reCAPTCHA v3 gizli anahtarı (kvkk-basvuru-formu.php)
+define('RECAPTCHA_SECRET_KEY', 'BURAYA_RECAPTCHA_GIZLI_ANAHTARI');

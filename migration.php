@@ -75,10 +75,9 @@ try {
 // 4. Verileri Taşıma Fonksiyonu
 function migrateTable($sqliteDb, $mysqlDb, $tableName, $insertQuery, $fields) {
     try {
-        // Önce MySQL'deki eski verileri temizle (çakışmayı önlemek için)
-        $mysqlDb->exec("TRUNCATE TABLE `$tableName`");
+        // TRUNCATE kaldırıldı! Artık mevcut veriler silinmeyecek (Make.com'un ekledikleri korunacak)
+        // Sadece SQLite'tan verileri çekip üzerine ekleyeceğiz (Append)
         
-        // SQLite'tan verileri çek
         $stmtSelect = $sqliteDb->query("SELECT * FROM `$tableName`");
         $rows = $stmtSelect->fetchAll(PDO::FETCH_ASSOC);
         
@@ -89,9 +88,15 @@ function migrateTable($sqliteDb, $mysqlDb, $tableName, $insertQuery, $fields) {
                 foreach ($fields as $field) {
                     $params[] = isset($row[$field]) ? $row[$field] : null;
                 }
-                $stmtInsert->execute($params);
+                // Hata almamak için sessizce eklemeyi dene (aynı veriler varsa atla)
+                try {
+                    $stmtInsert->execute($params);
+                } catch (PDOException $e) {
+                    // Unique kısıtlaması (örn: aynı slug) varsa atla
+                    continue;
+                }
             }
-            echo "<p style='color:green;'>✓ <b>$tableName</b> tablosu aktarıldı (" . count($rows) . " kayıt).</p>";
+            echo "<p style='color:green;'>✓ <b>$tableName</b> tablosu aktarıldı (Eski veriler eklendi).</p>";
         } else {
             echo "<p style='color:orange;'>! <b>$tableName</b> tablosunda aktarılacak kayıt bulunamadı.</p>";
         }
@@ -104,35 +109,35 @@ function migrateTable($sqliteDb, $mysqlDb, $tableName, $insertQuery, $fields) {
 // BLOGLAR
 migrateTable(
     $sqliteDb, $db, 'blogs',
-    "INSERT INTO blogs (id, title, content, seo_title, seo_description, image_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
-    ['id', 'title', 'content', 'seo_title', 'seo_description', 'image_url', 'created_at']
+    "INSERT IGNORE INTO blogs (title, content, seo_title, seo_description, image_url, created_at, slug) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    ['title', 'content', 'seo_title', 'seo_description', 'image_url', 'created_at', 'slug']
 );
 
 // HASTA YORUMLARI
 migrateTable(
     $sqliteDb, $db, 'testimonials',
-    "INSERT INTO testimonials (id, patient_name, message, image_url, created_at) VALUES (?, ?, ?, ?, ?)",
-    ['id', 'patient_name', 'message', 'image_url', 'created_at']
+    "INSERT IGNORE INTO testimonials (patient_name, message, image_url, created_at) VALUES (?, ?, ?, ?)",
+    ['patient_name', 'message', 'image_url', 'created_at']
 );
 
 // SIKÇA SORULAN SORULAR
 migrateTable(
     $sqliteDb, $db, 'faqs',
-    "INSERT INTO faqs (id, question, answer) VALUES (?, ?, ?)",
-    ['id', 'question', 'answer']
+    "INSERT IGNORE INTO faqs (question, answer) VALUES (?, ?)",
+    ['question', 'answer']
 );
 
 // İSTATİSTİKLER
 migrateTable(
     $sqliteDb, $db, 'statistics',
-    "INSERT INTO statistics (id, title, count_value) VALUES (?, ?, ?)",
-    ['id', 'title', 'count_value']
+    "INSERT IGNORE INTO statistics (title, count_value) VALUES (?, ?)",
+    ['title', 'count_value']
 );
 
 // SAYFALAR (Eski özel düzenlemeleriniz varsa)
 migrateTable(
     $sqliteDb, $db, 'pages',
-    "INSERT INTO pages (slug, title, content) VALUES (?, ?, ?)",
+    "INSERT IGNORE INTO pages (slug, title, content) VALUES (?, ?, ?)",
     ['slug', 'title', 'content']
 );
 

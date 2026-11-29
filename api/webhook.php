@@ -14,6 +14,9 @@ $SECRET_API_KEY = defined('WEBHOOK_API_KEY') ? WEBHOOK_API_KEY : '';
 
 // JSON verisini al (Token'i JSON'dan da alabilmek için önce bunu parse ediyoruz)
 $data = json_decode(file_get_contents("php://input"), true);
+if (!$data && !empty($_POST)) {
+    $data = $_POST; // Eğer JSON değil de standart Form (x-www-form-urlencoded veya multipart) gönderildiyse onu kullan
+}
 $token = '';
 
 // 1. JSON Body içinden API Key kontrolü (Hosting firmaları header sildiğinde kurtarıcıdır)
@@ -94,9 +97,12 @@ if ($action === 'add_blog') {
     // Sabit görsel (Necati Özçimen'in fotoğrafı) her blogda varsayılan olarak kullanılacak
     $local_image_path = 'uploads/blog_1783859991_3886.jpeg';
 
+    $created_at_input = isset($data['created_at']) ? trim($data['created_at']) : (isset($data['date']) ? trim($data['date']) : '');
+    $created_at = !empty($created_at_input) ? date('Y-m-d H:i:s', strtotime($created_at_input)) : date('Y-m-d H:i:s');
+
     try {
-        $stmt = $db->prepare("INSERT INTO blogs (title, slug, content, seo_title, seo_description, image_url) VALUES (?, ?, ?, ?, ?, ?)");
-        $stmt->execute([$title, $slug, $content, $seo_title, $seo_description, $local_image_path]);
+        $stmt = $db->prepare("INSERT INTO blogs (title, slug, content, seo_title, seo_description, image_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)");
+        $stmt->execute([$title, $slug, $content, $seo_title, $seo_description, $local_image_path, $created_at]);
         
         http_response_code(201);
         echo json_encode(["message" => "Blog başarıyla eklendi.", "status" => "success", "slug" => $slug]);
