@@ -1,6 +1,11 @@
 <?php
 // Merkezi Veritabanı Bağlantı ve Çevre Algılama Dosyası
 
+
+// Şifreler ve anahtarlar config.php dosyasında durur (GitHub'a gönderilmez, bkz. config.example.php)
+if (file_exists(__DIR__ . '/config.php')) {
+    require_once __DIR__ . '/config.php';
+}
 // İstek yapılan host adına veya CLI (Komut Satırı) durumuna göre yerel/canlı çevre tespiti
 $isLocal = (php_sapi_name() === 'cli') || (isset($_SERVER['HTTP_HOST']) && ($_SERVER['HTTP_HOST'] === 'localhost' || $_SERVER['HTTP_HOST'] === '127.0.0.1'));
 
@@ -15,10 +20,13 @@ if ($isLocal) {
 
 if (!$isLocal) {
     // CANLI SUNUCU (MySQL Bağlantısı)
-    $host = 'localhost';
-    $dbname = 'konyatup';
-    $username = 'konyatup';
-    $password = '***GIZLENDI***';
+    if (!defined('DB_HOST') || !defined('DB_NAME') || !defined('DB_USER') || !defined('DB_PASS')) {
+        die("<h3 style='color:red;font-family:Arial;'>Yapılandırma Hatası:</h3><p style='font-family:Arial;'>config.php bulunamadı veya eksik. config.example.php dosyasına bakın.</p>");
+    }
+    $host = DB_HOST;
+    $dbname = DB_NAME;
+    $username = DB_USER;
+    $password = DB_PASS;
 
     try {
         // UTF-8 karakter desteği ile MySQL bağlantısı
@@ -58,5 +66,9 @@ if (!$isLocal) {
 }
 
 // Güvenlik Nedeniyle SMTP E-posta Ayarları Merkezi Yapılandırma Dosyasına Taşındı
-define('SMTP_USER', 'ivf.tupbebekkonya@gmail.com');
-define('SMTP_PASS', '***GIZLENDI***');
+if (!defined('SMTP_USER')) {
+    define('SMTP_USER', '');
+}
+if (!defined('SMTP_PASS')) {
+    define('SMTP_PASS', '');
+}

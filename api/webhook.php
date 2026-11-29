@@ -6,8 +6,11 @@ header("Access-Control-Allow-Methods: POST");
 header("Access-Control-Max-Age: 3600");
 header("Access-Control-Allow-Headers: Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With");
 
-// Güvenlik: Özel API Anahtarı
-$SECRET_API_KEY = "***GIZLENDI***";
+// Güvenlik: Özel API Anahtarı (config.php içinde WEBHOOK_API_KEY olarak durur, GitHub'a gönderilmez)
+if (file_exists(__DIR__ . '/../config.php')) {
+    require_once __DIR__ . '/../config.php';
+}
+$SECRET_API_KEY = defined('WEBHOOK_API_KEY') ? WEBHOOK_API_KEY : '';
 
 // JSON verisini al (Token'i JSON'dan da alabilmek için önce bunu parse ediyoruz)
 $data = json_decode(file_get_contents("php://input"), true);
@@ -43,7 +46,7 @@ else {
 }
 
 // Token Doğrulaması
-if ($token !== $SECRET_API_KEY) {
+if ($SECRET_API_KEY === '' || !is_string($token) || !hash_equals($SECRET_API_KEY, $token)) {
     http_response_code(401);
     echo json_encode(["message" => "Yetkisiz Erişim. Geçersiz API Anahtarı.", "status" => "error"]);
     exit();

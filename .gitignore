@@ -1,0 +1,28 @@
+# Şifre ve anahtarların durduğu dosya — asla GitHub'a gönderilmez
+config.php
+
+# Veritabanı dökümleri ve yerel veritabanları (hasta yorumları, admin bilgileri içerebilir)
+*.sql
+*.sql.gz
+db/*.db
+*.sqlite
+
+# Site arşivleri / yedekler (içlerinde şifreli dosyaların kopyası olabilir)
+*.zip
+*.tar
+*.tar.gz
+*.bak
+*.backup
+
+# Ortam dosyaları
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# Editör / Python
+__pycache__/
+*.pyc
+.vscode/
+.idea/
