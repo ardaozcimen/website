@@ -1,83 +1,60 @@
-<?php require_once dirname(__FILE__) . '/../db.php'; ?>
+<?php
+require_once dirname(__FILE__) . '/../db.php';
+require_once dirname(__FILE__) . '/seo.php';
+
+// Sayfa kendi değerlerini tanımlamadıysa varsayılanlar
+$seo_title = !empty($seo_title) ? $seo_title : 'Konya Tüp Bebek Merkezi | Op. Dr. Necati Özçimen';
+$seo_desc  = !empty($seo_desc) ? $seo_desc : "Konya Meram'da tüp bebek (IVF), mikroenjeksiyon, aşılama ve embriyo dondurma. Op. Dr. Necati Özçimen ile kişiye özel kısırlık tedavisi. Randevu: 0332 323 51 51";
+
+// Canonical: sayfa belirtmediyse istek yolunun uzantısız hali (sorgu parametreleri hariç)
+if (empty($canonical_path)) {
+    $req_path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+    $req_path = (string) substr((string) $req_path, strlen(BASE_URL));
+    $req_path = preg_replace('~(^|/)index\.php$~', '$1', $req_path);
+    $canonical_path = preg_replace('~\.php$~', '', $req_path);
+}
+if (mb_strlen($seo_desc, 'UTF-8') > 160) {
+    $seo_desc = seo_trim($seo_desc, 158);
+}
+$canonical = seo_url($canonical_path);
+$og_image  = !empty($og_image) ? $og_image : seo_url('uploads/necati_ozcimen_header_photo_tup_bebek_konya2.webp');
+$og_type   = !empty($og_type) ? $og_type : 'website';
+$robots    = !empty($robots) ? $robots : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+?>
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo !empty($seo_title) ? htmlspecialchars($seo_title) : 'Op. Dr. Necati Özçimen - Konya Tüp Bebek Merkezi'; ?></title>
-    <meta name="description" content="<?php echo !empty($seo_desc) ? htmlspecialchars($seo_desc) : 'Konya Novafertil Tüp Bebek Merkezi uzmanlarından Op. Dr. Necati Özçimen klinik web sitesi.'; ?>">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    
-    <!-- LLM ve Yapay Zeka Keşif Etiketleri -->
-    <link rel="llms" href="/llms.txt">
-    <link rel="ai" href="/ai.txt">
-    
-    <!-- Open Graph (Sosyal Medya Paylaşım) Etiketleri -->
-    <meta property="og:title" content="<?php echo !empty($seo_title) ? htmlspecialchars($seo_title) : 'Op. Dr. Necati Özçimen - Konya Tüp Bebek Merkezi'; ?>">
-    <meta property="og:description" content="<?php echo !empty($seo_desc) ? htmlspecialchars($seo_desc) : 'Konya Novafertil Tüp Bebek Merkezi uzmanlarından Op. Dr. Necati Özçimen klinik web sitesi.'; ?>">
-    <meta property="og:image" content="<?= 'https://www.konyatupbebek.com' . BASE_URL . 'uploads/dr_necati_ozcimen_tup_bebek.webp' ?>">
-    <meta property="og:url" content="<?= 'https://www.konyatupbebek.com' . $_SERVER['REQUEST_URI'] ?>">
-    <meta property="og:type" content="website">
+    <title><?= htmlspecialchars($seo_title) ?></title>
+    <meta name="description" content="<?= htmlspecialchars($seo_desc) ?>">
+    <meta name="robots" content="<?= htmlspecialchars($robots) ?>">
+    <link rel="canonical" href="<?= htmlspecialchars($canonical) ?>">
 
-    <!-- Google Search Console Doğrulama Etiketi (Kullanıcı Tarafından HTML Dosyası İle Doğrulandı) -->
+    <!-- Yapay zekâ araçları için özet bilgi dosyası (llms.txt) -->
+    <link rel="alternate" type="text/plain" title="llms.txt" href="<?= seo_url('llms.txt') ?>">
+
+    <!-- Open Graph / sosyal medya paylaşımları -->
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Op. Dr. Necati Özçimen – Konya Tüp Bebek">
+    <meta property="og:type" content="<?= htmlspecialchars($og_type) ?>">
+    <meta property="og:title" content="<?= htmlspecialchars($seo_title) ?>">
+    <meta property="og:description" content="<?= htmlspecialchars($seo_desc) ?>">
+    <meta property="og:url" content="<?= htmlspecialchars($canonical) ?>">
+    <meta property="og:image" content="<?= htmlspecialchars($og_image) ?>">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= htmlspecialchars($seo_title) ?>">
+    <meta name="twitter:description" content="<?= htmlspecialchars($seo_desc) ?>">
+    <meta name="twitter:image" content="<?= htmlspecialchars($og_image) ?>">
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="<?= BASE_URL ?>favicon.ico?v=2">
     <link rel="apple-touch-icon" href="<?= BASE_URL ?>favicon.ico?v=2">
 
     <link rel="stylesheet" href="<?= BASE_URL ?>style.css?v=2">
-    <!-- Schema.org MedicalClinic & WebSite -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "MedicalClinic",
-          "@id": "https://www.konyatupbebek.com/#clinic",
-          "name": "Op. Dr. Necati Özçimen - Konya Tüp Bebek Merkezi",
-          "image": "https://www.konyatupbebek.com<?= BASE_URL ?>uploads/dr_necati_ozcimen_tup_bebek.webp",
-          "url": "https://www.konyatupbebek.com<?= BASE_URL ?>",
-          "telephone": "+903323235151",
-          "priceRange": "$$",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Ateşbaz-ı Veli Mh. Yeni Meram Cd. No:75",
-            "addressLocality": "Meram",
-            "addressRegion": "Konya",
-            "addressCountry": "TR"
-          },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 37.8628,
-            "longitude": 32.4493
-          },
-          "openingHoursSpecification": {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-            "opens": "09:00",
-            "closes": "17:00"
-          },
-          "medicalSpecialty": ["Gynecologic", "Reproductive"],
-          "founder": {
-            "@type": "Physician",
-            "name": "Op. Dr. Necati Özçimen",
-            "url": "https://www.konyatupbebek.com<?= BASE_URL ?>hakkimizda.php"
-          }
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://www.konyatupbebek.com/#website",
-          "url": "https://www.konyatupbebek.com<?= BASE_URL ?>",
-          "name": "Op. Dr. Necati Özçimen - Konya Tüp Bebek Merkezi",
-          "description": "Konya Novafertil Tüp Bebek Merkezi uzmanlarından Op. Dr. Necati Özçimen klinik web sitesi.",
-          "publisher": {
-            "@id": "https://www.konyatupbebek.com/#clinic"
-          },
-          "inLanguage": "tr-TR"
-        }
-      ]
-    }
-    </script>
+
+    <!-- Schema.org: klinik, doktor, web sitesi + sayfaya özel düğümler -->
+    <?php seo_jsonld(array_merge(seo_site_graph(), isset($page_schema) && is_array($page_schema) ? $page_schema : [])); ?>
 </head>
 <body>
 
@@ -113,9 +90,9 @@
                 <li class="dropdown-parent">
                     <a href="#" class="dropdown-toggle">Hakkımızda <span class="arrow">▾</span></a>
                     <ul class="dropdown-menu-list">
-                        <li><a href="<?= BASE_URL ?>hakkimizda.php">Doktor Özgeçmişi</a></li>
-                        <li><a href="<?= BASE_URL ?>blog.php">Blog Yazıları</a></li>
-                        <li><a href="<?= BASE_URL ?>haberler.php">Haberler</a></li>
+                        <li><a href="<?= BASE_URL ?>hakkimizda">Doktor Özgeçmişi</a></li>
+                        <li><a href="<?= BASE_URL ?>blog">Blog Yazıları</a></li>
+                        <li><a href="<?= BASE_URL ?>haberler">Haberler</a></li>
                     </ul>
                 </li>
                 <li class="dropdown-parent">
@@ -124,25 +101,25 @@
                         <li class="dropdown-submenu">
                             <a href="#">Kadına Bağlı Kısırlık <span class="right-arrow">›</span></a>
                             <ul class="dropdown-submenu-list">
-                                <li><a href="<?= BASE_URL ?>detay.php?sayfa=endometriozis">Endometriozis</a></li>
-                                <li><a href="<?= BASE_URL ?>detay.php?sayfa=vajinismus">Vajinismus</a></li>
-                                <li><a href="<?= BASE_URL ?>detay.php?sayfa=erken-menopoz">Erken Menopoz</a></li>
-                                <li><a href="<?= BASE_URL ?>detay.php?sayfa=amh">Yumurta Rezerv Düşüklüğü (Amh)</a></li>
-                                <li><a href="<?= BASE_URL ?>detay.php?sayfa=tubal-faktor">Tubal Faktör</a></li>
-                                <li><a href="<?= BASE_URL ?>detay.php?sayfa=cift-rahim">Çift Rahim Nedir, Tedavisi Nasıldır?</a></li>
-                                <li><a href="<?= BASE_URL ?>detay.php?sayfa=septum">Septum</a></li>
-                                <li><a href="<?= BASE_URL ?>detay.php?sayfa=pcos">Polikistik Over PCOS</a></li>
-                                <li><a href="<?= BASE_URL ?>detay.php?sayfa=aciklanamayan-kisirlik">Açıklanamayan Kısırlık</a></li>
+                                <li><a href="<?= BASE_URL ?>detay/endometriozis">Endometriozis</a></li>
+                                <li><a href="<?= BASE_URL ?>detay/vajinismus">Vajinismus</a></li>
+                                <li><a href="<?= BASE_URL ?>detay/erken-menopoz">Erken Menopoz</a></li>
+                                <li><a href="<?= BASE_URL ?>detay/amh">Yumurta Rezerv Düşüklüğü (Amh)</a></li>
+                                <li><a href="<?= BASE_URL ?>detay/tubal-faktor">Tubal Faktör</a></li>
+                                <li><a href="<?= BASE_URL ?>detay/cift-rahim">Çift Rahim Nedir, Tedavisi Nasıldır?</a></li>
+                                <li><a href="<?= BASE_URL ?>detay/septum">Septum</a></li>
+                                <li><a href="<?= BASE_URL ?>detay/pcos">Polikistik Over PCOS</a></li>
+                                <li><a href="<?= BASE_URL ?>detay/aciklanamayan-kisirlik">Açıklanamayan Kısırlık</a></li>
                             </ul>
                         </li>
                         <li class="dropdown-submenu">
                             <a href="#">Erkeğe Bağlı Kısırlık <span class="right-arrow">›</span></a>
                             <ul class="dropdown-submenu-list">
-                                <li><a href="<?= BASE_URL ?>detay.php?sayfa=hormonal-bozukluklar">Hormonal Bozukluklar</a></li>
-                                <li><a href="<?= BASE_URL ?>detay.php?sayfa=azospermi">Azospermi</a></li>
-                                <li><a href="<?= BASE_URL ?>detay.php?sayfa=klinefelter">Klinefelter Sendromu</a></li>
-                                <li><a href="<?= BASE_URL ?>detay.php?sayfa=sperm-dusuklugu">Sperm Sayısı Düşüklüğü</a></li>
-                                <li><a href="<?= BASE_URL ?>detay.php?sayfa=varikosel">Varikosel</a></li>
+                                <li><a href="<?= BASE_URL ?>detay/hormonal-bozukluklar">Hormonal Bozukluklar</a></li>
+                                <li><a href="<?= BASE_URL ?>detay/azospermi">Azospermi</a></li>
+                                <li><a href="<?= BASE_URL ?>detay/klinefelter">Klinefelter Sendromu</a></li>
+                                <li><a href="<?= BASE_URL ?>detay/sperm-dusuklugu">Sperm Sayısı Düşüklüğü</a></li>
+                                <li><a href="<?= BASE_URL ?>detay/varikosel">Varikosel</a></li>
                             </ul>
                         </li>
                     </ul>
@@ -151,27 +128,27 @@
                 <li class="dropdown-parent">
                     <a href="<?= BASE_URL ?>#tedaviler" class="dropdown-toggle">Tedaviler <span class="arrow">▾</span></a>
                     <ul class="dropdown-menu-list">
-                        <li><a href="<?= BASE_URL ?>detay.php?sayfa=tup-bebek">Tüp Bebek Tedavisi</a></li>
-                        <li><a href="<?= BASE_URL ?>detay.php?sayfa=asilama">Aşılama (İnseminasyon)</a></li>
-                        <li><a href="<?= BASE_URL ?>detay.php?sayfa=embriyo-dondurma">Embriyo Dondurma</a></li>
-                        <li><a href="<?= BASE_URL ?>detay.php?sayfa=genetik-tup-bebek">NGS/Genetik Tüp Bebek</a></li>
-                        <li><a href="<?= BASE_URL ?>detay.php?sayfa=mikro-enjeksiyon">Micro Enjeksiyon (ICSI)</a></li>
-                        <li><a href="<?= BASE_URL ?>detay.php?sayfa=rahim-dinlendirme">Rahim Dinlendirme</a></li>
-                        <li><a href="<?= BASE_URL ?>detay.php?sayfa=sperm-dondurma">Sperm Dondurma</a></li>
-                        <li><a href="<?= BASE_URL ?>detay.php?sayfa=yumurta-dondurma">Yumurta Dondurma</a></li>
+                        <li><a href="<?= BASE_URL ?>detay/tup-bebek">Tüp Bebek Tedavisi</a></li>
+                        <li><a href="<?= BASE_URL ?>detay/asilama">Aşılama (İnseminasyon)</a></li>
+                        <li><a href="<?= BASE_URL ?>detay/embriyo-dondurma">Embriyo Dondurma</a></li>
+                        <li><a href="<?= BASE_URL ?>detay/genetik-tup-bebek">NGS/Genetik Tüp Bebek</a></li>
+                        <li><a href="<?= BASE_URL ?>detay/mikro-enjeksiyon">Micro Enjeksiyon (ICSI)</a></li>
+                        <li><a href="<?= BASE_URL ?>detay/rahim-dinlendirme">Rahim Dinlendirme</a></li>
+                        <li><a href="<?= BASE_URL ?>detay/sperm-dondurma">Sperm Dondurma</a></li>
+                        <li><a href="<?= BASE_URL ?>detay/yumurta-dondurma">Yumurta Dondurma</a></li>
                     </ul>
                 </li>
                 
                 <li class="dropdown-parent">
                     <a href="#" class="dropdown-toggle">Tüp Bebek Merkezi <span class="arrow">▾</span></a>
                     <ul class="dropdown-menu-list">
-                        <li><a href="<?= BASE_URL ?>detay.php?sayfa=tup-bebek">Tüp Bebek Süreci</a></li>
-                        <li><a href="<?= BASE_URL ?>bebeklerimiz.php">Bebeklerimiz</a></li>
-                        <li><a href="<?= BASE_URL ?>tup-bebek-tedavi-asamalari.php">Tüp Bebek Tedavi Aşamaları</a></li>
-                        <li><a href="<?= BASE_URL ?>sss.php">Sıkça Sorulan Sorular</a></li>
+                        <li><a href="<?= BASE_URL ?>detay/tup-bebek">Tüp Bebek Süreci</a></li>
+                        <li><a href="<?= BASE_URL ?>bebeklerimiz">Bebeklerimiz</a></li>
+                        <li><a href="<?= BASE_URL ?>tup-bebek-tedavi-asamalari">Tüp Bebek Tedavi Aşamaları</a></li>
+                        <li><a href="<?= BASE_URL ?>sss">Sıkça Sorulan Sorular</a></li>
                     </ul>
                 </li>
-                <li><a href="<?= BASE_URL ?>iletisim.php">İletişim</a></li>
+                <li><a href="<?= BASE_URL ?>iletisim">İletişim</a></li>
             </ul>
         </nav>
         

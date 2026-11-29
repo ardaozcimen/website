@@ -10,19 +10,19 @@
             <h4>Hızlı Menü</h4>
             <ul>
                 <li><a href="<?= BASE_URL ?>">Anasayfa</a></li>
-                <li><a href="<?= BASE_URL ?>hakkimizda.php">Hakkımızda</a></li>
+                <li><a href="<?= BASE_URL ?>hakkimizda">Hakkımızda</a></li>
                 <li><a href="<?= BASE_URL ?>#galeri">Galeri</a></li>
-                <li><a href="<?= BASE_URL ?>iletisim.php">İletişim</a></li>
+                <li><a href="<?= BASE_URL ?>iletisim">İletişim</a></li>
             </ul>
         </div>
     </div>
     <div class="footer-bottom">
         <div class="footer-legal-links" style="text-align: center; margin-bottom: 15px; display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; font-size: 14px;">
-            <a href="<?= BASE_URL ?>laboratuvarlarimiz.php" style="color: inherit; text-decoration: none;">Laboratuvarlarımız</a>
-            <a href="<?= BASE_URL ?>novafertile-gelirken.php" style="color: inherit; text-decoration: none;">Novafertil'e Gelirken</a>
-            <a href="<?= BASE_URL ?>kvkk-ve-gizlilik-politikasi.php" style="color: inherit; text-decoration: none;">KVKK ve Gizlilik Politikası</a>
-            <a href="<?= BASE_URL ?>kisisel-verilerin-islenmesi-aydinlatma-metni.php" style="color: inherit; text-decoration: none;">Kişisel Verilerin İşlenmesi Aydınlatma Metni</a>
-            <a href="<?= BASE_URL ?>kvkk-basvuru-formu.php" style="color: inherit; text-decoration: none;">KVKK Başvuru Formu</a>
+            <a href="<?= BASE_URL ?>laboratuvarlarimiz" style="color: inherit; text-decoration: none;">Laboratuvarlarımız</a>
+            <a href="<?= BASE_URL ?>novafertile-gelirken" style="color: inherit; text-decoration: none;">Novafertil'e Gelirken</a>
+            <a href="<?= BASE_URL ?>kvkk-ve-gizlilik-politikasi" style="color: inherit; text-decoration: none;">KVKK ve Gizlilik Politikası</a>
+            <a href="<?= BASE_URL ?>kisisel-verilerin-islenmesi-aydinlatma-metni" style="color: inherit; text-decoration: none;">Kişisel Verilerin İşlenmesi Aydınlatma Metni</a>
+            <a href="<?= BASE_URL ?>kvkk-basvuru-formu" style="color: inherit; text-decoration: none;">KVKK Başvuru Formu</a>
         </div>
         <p>&copy; 2026 Necati Özçimen - Novafertil Konya Tüp Bebek Merkezi Tüm Hakları Saklıdır - Designed By <a href="https://www.instagram.com/ozcimenonurarda/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">OAÖ</a></p>
     </div>

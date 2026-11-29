@@ -1,6 +1,6 @@
 <?php 
-$seo_title = 'KVKK Başvuru Formu | Konya Novafertil Tüp Bebek Merkezi';
-$seo_desc = 'KVKK Başvuru Formu hakkında detaylı bilgi.';
+$seo_title = 'KVKK Başvuru Formu | Konya Novafertil';
+$seo_desc = "Kişisel verilerinizle ilgili haklarınızı kullanmak için Konya Novafertil Tüp Bebek Merkezi KVKK başvuru formu.";
 include 'includes/header.php'; 
 include 'includes/sidebar.php'; 
 

@@ -16,6 +16,14 @@ DirectoryIndex index.php
   RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^?]*?)index\.php [NC]
   RewriteRule ^ /%1 [R=301,L]
 
+  # 1b. Eski sorgu parametreli adresleri tek adımda temiz adrese yönlendir (SEO: tek canonical adres)
+  #     /detay.php?sayfa=amh veya /detay?sayfa=amh  ->  /detay/amh
+  RewriteCond %{THE_REQUEST} \s/+detay(?:\.php)?\?sayfa=([a-zA-Z0-9-]+)[\s&] [NC]
+  RewriteRule ^ /detay/%1? [R=301,L]
+  #     /blog-detay.php?slug=x veya /blog-detay?slug=x  ->  /blog/x
+  RewriteCond %{THE_REQUEST} \s/+blog-detay(?:\.php)?\?slug=([a-zA-Z0-9-]+)[\s&] [NC]
+  RewriteRule ^ /blog/%1? [R=301,L]
+
   # 2. Doğrudan .php uzantılı tarayıcı isteklerini uzantısız haline 301 yönlendir.
   # (Sadece dışarıdan gelen THE_REQUEST'e bakar, içerideki RewriteRule'ları bozmaz. admin dizinini hariç tutar.)
   RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^?]+)\.php [NC]
@@ -66,3 +74,9 @@ RewriteCond %{HTTP:Authorization} ^(.*)
 RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
 </IfModule>
 SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+
+# Bakım/geliştirme klasörleri ve betikler dışarıdan erişilemez
+RedirectMatch 404 ^/(_bakim|scratch|cache)(/|$)
+<FilesMatch "\.(py|sql|db|sqlite|bak|log)$">
+    Require all denied
+</FilesMatch>

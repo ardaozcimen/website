@@ -1,7 +1,8 @@
 <?php 
 
-$seo_title = 'Blog | Op. Dr. Necati Özçimen - Konya Tüp Bebek Merkezi';
-$seo_desc = 'Op. Dr. Necati Özçimen\'in tüp bebek, kadın hastalıkları ve kısırlık tedavileri hakkında yazdığı güncel makaleler ve blog yazıları.';
+$seo_title = 'Tüp Bebek ve Kısırlık Blogu | Op. Dr. Necati Özçimen';
+$seo_desc = 'Konya Novafertil Tüp Bebek Merkezi blogu: tüp bebek (IVF), embriyo dondurma, yumurta rezervi, erkek kısırlığı ve tedavi süreçleri hakkında bilgilendirici yazılar.';
+$canonical_path = 'blog';
 
 include 'includes/header.php'; 
 include 'includes/sidebar.php'; 
@@ -23,13 +24,14 @@ include 'includes/sidebar.php';
         
         <div class="blog-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px;">
             <?php
-            $stmt = $db->query("SELECT * FROM blogs ORDER BY id DESC");
+            // Aynı adrese (slug) sahip kopyalar tek kez listelenir: /blog/slug hangi kaydı gösteriyorsa o
+            $stmt = $db->query("SELECT b.* FROM blogs b JOIN (SELECT MIN(id) AS id FROM blogs GROUP BY slug) f ON f.id = b.id ORDER BY b.created_at DESC, b.id DESC");
             $blogs = $stmt->fetchAll(PDO::FETCH_ASSOC);
             if (count($blogs) > 0) {
                 foreach ($blogs as $blog) {
                     $img = !empty($blog['image_url']) ? BASE_URL . $blog['image_url'] : 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=500';
                     echo "<div class='blog-card-new' style='width: 100%; margin: 0;'>";
-                    echo "<div class='blog-card-img-box'><img src='".$img."' alt='".htmlspecialchars($blog['title'])."'></div>";
+                    echo "<div class='blog-card-img-box'><img src='".$img."' alt='".htmlspecialchars($blog['title'])."' loading='lazy' decoding='async' width='400' height='250'></div>";
                     // Tarih Formatı (Gün Ay Yıl)
                     $date = new DateTime($blog['created_at']);
                     $formatter = new IntlDateFormatter('tr_TR', IntlDateFormatter::LONG, IntlDateFormatter::NONE);
@@ -40,7 +42,7 @@ include 'includes/sidebar.php';
                     echo "<h3>" . htmlspecialchars($blog['title']) . "</h3>";
                     echo "<p>" . htmlspecialchars($blog['seo_description']) . "</p>";
                     echo "<div class='blog-card-footer'>";
-                    echo "<a href='".BASE_URL."blog-detay.php?slug=".$blog['slug']."' class='btn-readmore' target='_blank'>Devamını Oku →</a>";
+                    echo "<a href='".BASE_URL."blog/".htmlspecialchars($blog['slug'])."' class='btn-readmore'>Devamını Oku →</a>";
                     echo "</div>";
                     echo "</div>";
                     echo "</div>";

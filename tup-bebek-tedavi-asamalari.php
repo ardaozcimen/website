@@ -1,6 +1,6 @@
 <?php 
 
-$seo_title = 'Tüp Bebek Tedavi Aşamaları Nelerdir? | Op. Dr. Necati Özçimen';
+$seo_title = 'Tüp Bebek Tedavi Aşamaları | Op. Dr. Necati Özçimen';
 $seo_desc = 'Konya Novafertil Tüp Bebek Merkezi\'nde Op. Dr. Necati Özçimen yönetimindeki adım adım tüp bebek (IVF) tedavi aşamaları. Muayene, yumurta toplama ve transfer süreçleri hakkında detaylı bilgi.';
 
 include 'includes/header.php'; 
@@ -94,7 +94,7 @@ include 'includes/sidebar.php';
 
                 <div style="text-align: center; margin-top: 40px; margin-bottom: 20px;">
                     <h3 style="color: var(--primary-color); margin-bottom: 20px;">Tedavinize Başlamak İçin İlk Adımı Atın</h3>
-                    <a href="iletisim.php" class="btn-header-randevu" style="display: inline-block; padding: 15px 30px; font-size: 18px;">Op. Dr. Necati Özçimen'den Randevu Alın</a>
+                    <a href="<?= BASE_URL ?>iletisim" class="btn-header-randevu" style="display: inline-block; padding: 15px 30px; font-size: 18px;">Op. Dr. Necati Özçimen'den Randevu Alın</a>
                 </div>
 
                 <div style="background: #fff3cd; color: #856404; padding: 15px 20px; border-radius: 8px; border-left: 5px solid #ffeeba; margin-top: 40px; font-size: 14px; line-height: 1.6;">

@@ -1,6 +1,11 @@
 <?php 
 require_once 'db.php';
 
+// SEO: ana sayfa başlığı ve açıklaması (header.php içinde kullanılır)
+$seo_title = 'Konya Tüp Bebek Merkezi | Op. Dr. Necati Özçimen';
+$seo_desc = "Konya Meram'da tüp bebek (IVF), mikroenjeksiyon, aşılama ve embriyo dondurma. Op. Dr. Necati Özçimen ile kişiye özel kısırlık tedavisi. Randevu: 0332 323 51 51";
+$canonical_path = '/';
+
 include 'includes/header.php'; 
 include 'includes/sidebar.php'; 
 ?>
@@ -14,9 +19,9 @@ include 'includes/sidebar.php';
 </div>
 
     <div class="hero-content">
-        <h2 class="hero-subtitle">Tüp Bebekte</h2>
-        <h1 class="hero-title">Bilimsel Yaklaşımla Sağlıklı Başlangıçlar</h1>
-        <p>Deneyimli kadromuzla sağlıklı gebelik süreçleri için yanınızdayız. Aile mutluluğunuza katkıda bulunmak için buradayız.</p>
+        <h1 class="hero-subtitle">Konya Tüp Bebek Merkezi</h1>
+        <p class="hero-title">Bilimsel Yaklaşımla Sağlıklı Başlangıçlar</p>
+        <p>Op. Dr. Necati Özçimen ile Konya Meram'daki Novafertil Tüp Bebek Merkezi'nde tüp bebek, mikroenjeksiyon ve aşılama tedavilerinde kişiye özel planlama.</p>
         
         <div class="hero-buttons">
             <a href="https://www.google.com/maps/place/Op.+Dr.+Necati+ÖZÇİMEN/@37.8628497,32.4467586,17z/data=!3m1!4b1!4m6!3m5!1s0x14d0857f2b1e84b5:0xb685386acdb08f04!8m2!3d37.8628455!4d32.4493335!16s%2Fg%2F11smfz38q2?entry=ttu&g_ep=EgoyMDI2MDcwNy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn-primary">YOL TARİFİ AL</a>
@@ -45,24 +50,24 @@ document.addEventListener("DOMContentLoaded", function() {
         <p class="section-subtitle">Kısırlık nedenleri, genellikle erkeğe ve kadına bağlı olarak iki ana kategoriye ayrılır. Kadınlarda, endometriozis, polikistik over sendromu (PCOS/PMOS), rahim içi septum gibi anatomik veya hormonal sorunlar, yumurtlama bozuklukları ve tüplerin tıkanıklığı gibi faktörler kısırlığa neden olabilir. Erkeklerde ise sperm üretiminde veya sperm kalitesindeki sorunlar, genetik faktörler veya hormonal dengesizlikler erkek kısırlığına yol açabilir.</p>
         <h3 class="category-title">Kadına Bağlı Kısırlık Nedenleri</h3>
         <div class="grid-container">
-            <div class="card border-left"><h3><a href="detay.php?sayfa=amh">Yumurta Rezerv Düşüklüğü (AMH)</a></h3><p>Yumurtalıklardaki yumurta sayısının veya kalitesinin azaldığı durumu ifade eder.</p></div>
-            <div class="card border-left"><h3><a href="detay.php?sayfa=vajinismus">Vajinismus</a></h3><p>Vajinal kasların istemsiz kasılması sonucu cinsel ilişkinin imkansız veya çok ağrılı olması durumudur.</p></div>
-            <div class="card border-left"><h3><a href="detay.php?sayfa=erken-menopoz">Erken Menopoz</a></h3><p>Genellikle 40 yaşından önce başlayan ve adet dönemlerinin sona erdiği durumudur.</p></div>
-            <div class="card border-left"><h3><a href="detay.php?sayfa=endometriozis">Endometriozis</a></h3><p>Rahim içi dokunun rahim dışında büyümesi durumudur ve ciddi kısırlık nedenidir.</p></div>
-            <div class="card border-left"><h3><a href="detay.php?sayfa=aciklanamayan-kisirlik">Açıklanamayan Kısırlık</a></h3><p>Herhangi bir tıbbi neden bulunamadan gebe kalınamaması durumunu ifade eder.</p></div>
-            <div class="card border-left"><h3><a href="detay.php?sayfa=pcos">Polikistik Over (PCOS/PMOS)</a></h3><p>Hormonal dengesizliklere yol açarak düzensiz adet döngüleri ve kısırlığa neden olan tablodur.</p></div>
-            <div class="card border-left"><h3><a href="detay.php?sayfa=septum">Septum</a></h3><p>Rahim içi perde, bu boşluğun içinde kalın bir zarla bölünmesi durumunu ifade eder.</p></div>
-            <div class="card border-left"><h3><a href="detay.php?sayfa=cift-rahim">Çift Rahim</a></h3><p>Kadın rahminin doğuştan gelen bir anomali sonucu ikiye bölünmüş olması durumudur.</p></div>
-            <div class="card border-left"><h3><a href="detay.php?sayfa=tubal-faktor">Tubal Faktör</a></h3><p>Fallop tüplerinin tıkanması veya hasar görmesi sonucu oluşan kadın kısırlık faktörüdür.</p></div>
+            <div class="card border-left"><h3><a href="<?= BASE_URL ?>detay/amh">Yumurta Rezerv Düşüklüğü (AMH)</a></h3><p>Yumurtalıklardaki yumurta sayısının veya kalitesinin azaldığı durumu ifade eder.</p></div>
+            <div class="card border-left"><h3><a href="<?= BASE_URL ?>detay/vajinismus">Vajinismus</a></h3><p>Vajinal kasların istemsiz kasılması sonucu cinsel ilişkinin imkansız veya çok ağrılı olması durumudur.</p></div>
+            <div class="card border-left"><h3><a href="<?= BASE_URL ?>detay/erken-menopoz">Erken Menopoz</a></h3><p>Genellikle 40 yaşından önce başlayan ve adet dönemlerinin sona erdiği durumudur.</p></div>
+            <div class="card border-left"><h3><a href="<?= BASE_URL ?>detay/endometriozis">Endometriozis</a></h3><p>Rahim içi dokunun rahim dışında büyümesi durumudur ve ciddi kısırlık nedenidir.</p></div>
+            <div class="card border-left"><h3><a href="<?= BASE_URL ?>detay/aciklanamayan-kisirlik">Açıklanamayan Kısırlık</a></h3><p>Herhangi bir tıbbi neden bulunamadan gebe kalınamaması durumunu ifade eder.</p></div>
+            <div class="card border-left"><h3><a href="<?= BASE_URL ?>detay/pcos">Polikistik Over (PCOS/PMOS)</a></h3><p>Hormonal dengesizliklere yol açarak düzensiz adet döngüleri ve kısırlığa neden olan tablodur.</p></div>
+            <div class="card border-left"><h3><a href="<?= BASE_URL ?>detay/septum">Septum</a></h3><p>Rahim içi perde, bu boşluğun içinde kalın bir zarla bölünmesi durumunu ifade eder.</p></div>
+            <div class="card border-left"><h3><a href="<?= BASE_URL ?>detay/cift-rahim">Çift Rahim</a></h3><p>Kadın rahminin doğuştan gelen bir anomali sonucu ikiye bölünmüş olması durumudur.</p></div>
+            <div class="card border-left"><h3><a href="<?= BASE_URL ?>detay/tubal-faktor">Tubal Faktör</a></h3><p>Fallop tüplerinin tıkanması veya hasar görmesi sonucu oluşan kadın kısırlık faktörüdür.</p></div>
         </div>
 
         <h3 class="category-title" style="margin-top: 60px;">Erkeğe Bağlı Kısırlık Nedenleri</h3>
         <div class="grid-container">
-            <div class="card border-left"><h3><a href="detay.php?sayfa=hormonal-bozukluklar">Hormonal Bozukluklar</a></h3><p>Erkeklerin üreme organları, cinsel fonksiyonları ve hormonal dengeleriyle ilgili sorunları teşhis ve tedavi eden tıp dalıdır.</p></div>
-            <div class="card border-left"><h3><a href="detay.php?sayfa=azospermi">Azospermi</a></h3><p>Sperm analizinde hiçbir canlı sperm hücresi bulunmaması durumudur. Sperm sayısı sıfırdır.</p></div>
-            <div class="card border-left"><h3><a href="detay.php?sayfa=klinefelter">Klinefelter Sendromu</a></h3><p>Genellikle erkeklerde görülen bir genetik bozukluktur. Bireyin cinsiyet kromozomlarının normalden farklı dağıldığı durumu ifade eder.</p></div>
-            <div class="card border-left"><h3><a href="detay.php?sayfa=sperm-dusuklugu">Sperm Sayısı Düşüklüğü</a></h3><p>Bir erkeğin ejakülasyon sırasında ürettiği sperm hücresi miktarının normalden daha az olduğu durumudur.</p></div>
-            <div class="card border-left"><h3><a href="detay.php?sayfa=varikosel">Varikosel</a></h3><p>Testislerin etrafındaki damarlarda meydana gelen genişlemeleri ifade eden bir tıbbi terimdir.</p></div>
+            <div class="card border-left"><h3><a href="<?= BASE_URL ?>detay/hormonal-bozukluklar">Hormonal Bozukluklar</a></h3><p>Erkeklerin üreme organları, cinsel fonksiyonları ve hormonal dengeleriyle ilgili sorunları teşhis ve tedavi eden tıp dalıdır.</p></div>
+            <div class="card border-left"><h3><a href="<?= BASE_URL ?>detay/azospermi">Azospermi</a></h3><p>Sperm analizinde hiçbir canlı sperm hücresi bulunmaması durumudur. Sperm sayısı sıfırdır.</p></div>
+            <div class="card border-left"><h3><a href="<?= BASE_URL ?>detay/klinefelter">Klinefelter Sendromu</a></h3><p>Genellikle erkeklerde görülen bir genetik bozukluktur. Bireyin cinsiyet kromozomlarının normalden farklı dağıldığı durumu ifade eder.</p></div>
+            <div class="card border-left"><h3><a href="<?= BASE_URL ?>detay/sperm-dusuklugu">Sperm Sayısı Düşüklüğü</a></h3><p>Bir erkeğin ejakülasyon sırasında ürettiği sperm hücresi miktarının normalden daha az olduğu durumudur.</p></div>
+            <div class="card border-left"><h3><a href="<?= BASE_URL ?>detay/varikosel">Varikosel</a></h3><p>Testislerin etrafındaki damarlarda meydana gelen genişlemeleri ifade eden bir tıbbi terimdir.</p></div>
         </div>
     </div>
 </section>
@@ -71,14 +76,14 @@ document.addEventListener("DOMContentLoaded", function() {
     <div class="container">
         <h2 class="section-title">Tedaviler</h2>
         <div class="grid-container">
-            <div class="card border-top"><h3><a href="detay.php?sayfa=yumurta-dondurma">Yumurta Dondurma</a></h3><p>Yumurtalıklardan yumurtaların toplanıp dondurularak saklanması işlemidir.</p></div>
-            <div class="card border-top"><h3><a href="detay.php?sayfa=tup-bebek">Tüp Bebek Tedavisi</a></h3><p>Tıbbi müdahale kullanarak kısırlığı aşmayı amaçlayan laboratuvar ortamında dölleme yöntemidir.</p></div>
-            <div class="card border-top"><h3><a href="detay.php?sayfa=sperm-dondurma">Sperm Dondurma</a></h3><p>Erkeklerin sperm örneklerini dondurarak uzun süre saklamalarına olanak tanıyan yöntemdir.</p></div>
-            <div class="card border-top"><h3><a href="detay.php?sayfa=genetik-tup-bebek">NGS/Genetik Tüp Bebek</a></h3><p>Preimplantasyon Genetik Tanı (PGT) ve NGS Kapsamlı Kromozom Taraması ile embriyoların genetik kontrolünün yapılmasıdır.</p></div>
-            <div class="card border-top"><h3><a href="detay.php?sayfa=embriyo-dondurma">Embriyo Dondurma</a></h3><p>Tüp bebek tedavisinde artan sağlıklı embriyoların dondurularak saklanması prosedürüdür.</p></div>
-            <div class="card border-top"><h3><a href="detay.php?sayfa=rahim-dinlendirme">Rahim Dinlendirme</a></h3><p>Rahim iç tabakasının transfer öncesi dinlendirilmesi ve optimize edilmesi işlemidir.</p></div>
-            <div class="card border-top"><h3><a href="detay.php?sayfa=mikro-enjeksiyon">Mikro Enjeksiyon (ICSI)</a></h3><p>Tek bir spermin doğrudan yumurta içine enjekte edilmesi tekniğidir.</p></div>
-            <div class="card border-top"><h3><a href="detay.php?sayfa=asilama">Aşılama</a></h3><p>Sperm örneklerinin özel işlemlerden geçirilerek doğrudan rahim içine yerleştirilmesi işlemidir.</p></div>
+            <div class="card border-top"><h3><a href="<?= BASE_URL ?>detay/yumurta-dondurma">Yumurta Dondurma</a></h3><p>Yumurtalıklardan yumurtaların toplanıp dondurularak saklanması işlemidir.</p></div>
+            <div class="card border-top"><h3><a href="<?= BASE_URL ?>detay/tup-bebek">Tüp Bebek Tedavisi</a></h3><p>Tıbbi müdahale kullanarak kısırlığı aşmayı amaçlayan laboratuvar ortamında dölleme yöntemidir.</p></div>
+            <div class="card border-top"><h3><a href="<?= BASE_URL ?>detay/sperm-dondurma">Sperm Dondurma</a></h3><p>Erkeklerin sperm örneklerini dondurarak uzun süre saklamalarına olanak tanıyan yöntemdir.</p></div>
+            <div class="card border-top"><h3><a href="<?= BASE_URL ?>detay/genetik-tup-bebek">NGS/Genetik Tüp Bebek</a></h3><p>Preimplantasyon Genetik Tanı (PGT) ve NGS Kapsamlı Kromozom Taraması ile embriyoların genetik kontrolünün yapılmasıdır.</p></div>
+            <div class="card border-top"><h3><a href="<?= BASE_URL ?>detay/embriyo-dondurma">Embriyo Dondurma</a></h3><p>Tüp bebek tedavisinde artan sağlıklı embriyoların dondurularak saklanması prosedürüdür.</p></div>
+            <div class="card border-top"><h3><a href="<?= BASE_URL ?>detay/rahim-dinlendirme">Rahim Dinlendirme</a></h3><p>Rahim iç tabakasının transfer öncesi dinlendirilmesi ve optimize edilmesi işlemidir.</p></div>
+            <div class="card border-top"><h3><a href="<?= BASE_URL ?>detay/mikro-enjeksiyon">Mikro Enjeksiyon (ICSI)</a></h3><p>Tek bir spermin doğrudan yumurta içine enjekte edilmesi tekniğidir.</p></div>
+            <div class="card border-top"><h3><a href="<?= BASE_URL ?>detay/asilama">Aşılama</a></h3><p>Sperm örneklerinin özel işlemlerden geçirilerek doğrudan rahim içine yerleştirilmesi işlemidir.</p></div>
         </div>
     </div>
 </section>
@@ -102,7 +107,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
 <section id="tup-bebek-asama" class="section-padding bg-white">
     <div class="container">
-        <h2 class="section-title"><a href="tup-bebek-tedavi-asamalari.php" style="color: inherit; text-decoration: none;">Adım Adım Tüp Bebek Tedavi Süreci</a></h2>
+        <h2 class="section-title"><a href="<?= BASE_URL ?>tup-bebek-tedavi-asamalari" style="color: inherit; text-decoration: none;">Adım Adım Tüp Bebek Tedavi Süreci</a></h2>
         
         <style>
         .process-grid {
@@ -165,42 +170,42 @@ document.addEventListener("DOMContentLoaded", function() {
         </style>
         
         <div class="process-grid">
-            <a href="tup-bebek-tedavi-asamalari.php" class="process-card-link">
+            <a href="<?= BASE_URL ?>tup-bebek-tedavi-asamalari" class="process-card-link">
                 <div class="process-card">
                     <div class="process-step">1</div>
                     <h3>İlk Muayene ve Teşhis</h3>
                     <p>Çiftlerin üreme sağlığı geçmişi, sperm analizi (spermiyogram) ve yumurtalık rezervi değerlendirilerek en uygun infertilite tedavi protokolü belirlenir.</p>
                 </div>
             </a>
-            <a href="tup-bebek-tedavi-asamalari.php" class="process-card-link">
+            <a href="<?= BASE_URL ?>tup-bebek-tedavi-asamalari" class="process-card-link">
                 <div class="process-card">
                     <div class="process-step">2</div>
                     <h3>Yumurta Geliştirme (Stimülasyon)</h3>
                     <p>Kişiye özel hormon iğneleri kullanılarak anne adayının yumurtalıklarındaki foliküllerin büyütülmesi ve olgunlaşması sağlanır.</p>
                 </div>
             </a>
-            <a href="tup-bebek-tedavi-asamalari.php" class="process-card-link">
+            <a href="<?= BASE_URL ?>tup-bebek-tedavi-asamalari" class="process-card-link">
                 <div class="process-card">
                     <div class="process-step">3</div>
                     <h3>Yumurta Toplama (OPU)</h3>
                     <p>Olgunlaşan yumurtalar hafif anestezi altında (OPU işlemi) toplanır. Aynı gün baba adayından alınan en kaliteli spermler laboratuvar ortamına hazırlanır.</p>
                 </div>
             </a>
-            <a href="tup-bebek-tedavi-asamalari.php" class="process-card-link">
+            <a href="<?= BASE_URL ?>tup-bebek-tedavi-asamalari" class="process-card-link">
                 <div class="process-card">
                     <div class="process-step">4</div>
                     <h3>Mikroenjeksiyon (ICSI)</h3>
                     <p>En sağlıklı spermler, embriyologlarımız tarafından her bir yumurtanın içine tek tek enjekte edilerek (ICSI) laboratuvarda döllenme işlemi gerçekleştirilir.</p>
                 </div>
             </a>
-            <a href="tup-bebek-tedavi-asamalari.php" class="process-card-link">
+            <a href="<?= BASE_URL ?>tup-bebek-tedavi-asamalari" class="process-card-link">
                 <div class="process-card">
                     <div class="process-step">5</div>
                     <h3>Embriyo Transferi</h3>
                     <p>Laboratuvar ortamında blastosist evresine ulaşan en kaliteli embriyo, ağrısız bir işlemle rahim içine transfer edilir. Kalan sağlıklı embriyolar dondurulur.</p>
                 </div>
             </a>
-            <a href="tup-bebek-tedavi-asamalari.php" class="process-card-link">
+            <a href="<?= BASE_URL ?>tup-bebek-tedavi-asamalari" class="process-card-link">
                 <div class="process-card">
                     <div class="process-step">6</div>
                     <h3>Gebelik Testi ve Takip</h3>
@@ -209,7 +214,7 @@ document.addEventListener("DOMContentLoaded", function() {
             </a>
         </div>
         <div style="text-align: center; margin-top: 40px;">
-            <a href="tup-bebek-tedavi-asamalari.php" class="btn-header-randevu" style="display: inline-block; padding: 15px 30px; font-size: 16px;">Tüm Aşamaları Detaylı İncele</a>
+            <a href="<?= BASE_URL ?>tup-bebek-tedavi-asamalari" class="btn-header-randevu" style="display: inline-block; padding: 15px 30px; font-size: 16px;">Tüm Aşamaları Detaylı İncele</a>
         </div>
     </div>
 </section>
@@ -222,18 +227,19 @@ document.addEventListener("DOMContentLoaded", function() {
             <button class="slider-btn prev-btn" onclick="moveBlogSlider(-1)">❮</button>
             <div class="blog-wrapper" id="blogWrapper">
                 <?php
-                $stmt = $db->query("SELECT * FROM blogs ORDER BY id DESC");
+                // Ana sayfada yalnızca en yeni 12 yazı (sayfa hızı); her adres bir kez
+                $stmt = $db->query("SELECT b.* FROM blogs b JOIN (SELECT MIN(id) AS id FROM blogs GROUP BY slug) f ON f.id = b.id ORDER BY b.created_at DESC, b.id DESC LIMIT 12");
                 $blogs = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 if (count($blogs) > 0) {
                     foreach ($blogs as $blog) {
                         $img = !empty($blog['image_url']) ? BASE_URL . $blog['image_url'] : 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=500';
                         echo "<div class='blog-card-new'>";
-                        echo "<div class='blog-card-img-box'><img src='".$img."' alt='".htmlspecialchars($blog['title'])."'></div>";
+                        echo "<div class='blog-card-img-box'><img src='".$img."' alt='".htmlspecialchars($blog['title'])."' loading='lazy' decoding='async' width='400' height='250'></div>";
                         echo "<div class='blog-card-body'>";
                         echo "<h3>" . htmlspecialchars($blog['title']) . "</h3>";
                         echo "<p>" . htmlspecialchars($blog['seo_description']) . "</p>";
                         echo "<div class='blog-card-footer'>";
-                        echo "<a href='".BASE_URL."blog-detay.php?slug=".$blog['slug']."' class='btn-readmore' target='_blank'>Devamını Oku →</a>";
+                        echo "<a href='".BASE_URL."blog/".htmlspecialchars($blog['slug'])."' class='btn-readmore'>Devamını Oku →</a>";
                         echo "</div>";
                         echo "</div>";
                         echo "</div>";
@@ -253,18 +259,18 @@ document.addEventListener("DOMContentLoaded", function() {
         <h2 class="section-title">Galeri</h2>
         <p class="section-subtitle">Merkezimizden ve mutlu ailelerimizden kareler.</p>
         <div class="grid-container gallery-grid">
-            <div class="gallery-item"><img src="uploads/necati_ozcimen_ekip_konyatupbebek_doktor.webp" alt="Klinik Görsel 1"></div>
-            <div class="gallery-item"><img src="uploads/uzman_doktor.webp" alt="Klinik Görsel 2"></div>
-            <div class="gallery-item"><img src="uploads/necati_ozcimen_ekip_2.webp" alt="Klinik Görsel 3"></div>
-            <div class="gallery-item"><img src="uploads/konyanecatiozcimentupbebek.webp" alt="Klinik Görsel 4"></div>
-            <div class="gallery-item"><img src="uploads/bebeklerimiz/konya_tup_bebek_necati_ozcimen_2.webp" alt="Klinik Görsel 5"></div>
-            <div class="gallery-item"><img src="uploads/konya_tup_bebek_necati_ozcimen_3.webp" alt="Klinik Görsel 6"></div>
+            <div class="gallery-item"><img src="uploads/necati_ozcimen_ekip_konyatupbebek_doktor.webp" alt="Op. Dr. Necati Özçimen ve Novafertil Konya tüp bebek ekibi" loading="lazy" decoding="async"></div>
+            <div class="gallery-item"><img src="uploads/uzman_doktor.webp" alt="Op. Dr. Necati Özçimen, Konya Novafertil Tüp Bebek Merkezi" loading="lazy" decoding="async"></div>
+            <div class="gallery-item"><img src="uploads/necati_ozcimen_ekip_2.webp" alt="Konya Novafertil Tüp Bebek Merkezi ekibi" loading="lazy" decoding="async"></div>
+            <div class="gallery-item"><img src="uploads/konyanecatiozcimentupbebek.webp" alt="Op. Dr. Necati Özçimen muayenehanesi, Meram Konya" loading="lazy" decoding="async"></div>
+            <div class="gallery-item"><img src="uploads/bebeklerimiz/konya_tup_bebek_necati_ozcimen_2.webp" alt="Konya Novafertil Tüp Bebek Merkezi" loading="lazy" decoding="async"></div>
+            <div class="gallery-item"><img src="uploads/konya_tup_bebek_necati_ozcimen_3.webp" alt="Novafertil Tüp Bebek Merkezi, Konya" loading="lazy" decoding="async"></div>
         </div>
 
         <div class="cta-banner" style="margin-top: 50px; background: linear-gradient(135deg, rgba(52, 152, 219, 0.05), rgba(46, 204, 113, 0.05)); padding: 40px 20px; border-radius: 15px; text-align: center; border: 1px solid rgba(52, 152, 219, 0.15);">
             <h3 style="color: var(--primary-color); font-size: 24px; margin-bottom: 15px;">Tedavi Sonrası Mutlu Ailelerimiz</h3>
             <p style="color: #555; margin-bottom: 25px; font-size: 16px; max-width: 600px; margin-left: auto; margin-right: auto;">Kliniğimizde tedavi görerek bebeklerine kavuşan mutlu ailelerimizin ve dünyaya gelen bebeklerimizin fotoğraflarını incelemek ister misiniz?</p>
-            <a href="<?= BASE_URL ?>bebeklerimiz.php" class="btn-primary" style="padding: 15px 35px; font-size: 16px; border-radius: 30px; box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);">Bebeklerimiz Sayfasına Git</a>
+            <a href="<?= BASE_URL ?>bebeklerimiz" class="btn-primary" style="padding: 15px 35px; font-size: 16px; border-radius: 30px; box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);">Bebeklerimiz Sayfasına Git</a>
         </div>
     </div>
 </section>
@@ -273,7 +279,7 @@ document.addEventListener("DOMContentLoaded", function() {
     <div class="container">
         <h2 class="section-title">Sıkça Sorulan Sorular</h2>
         <p class="section-subtitle">Tüp bebek ve kadın hastalıkları hakkında merak ettiğiniz tüm soruların cevapları için SSS sayfamızı ziyaret edebilirsiniz.</p>
-        <a href="<?= BASE_URL ?>sss.php" class="btn-primary" style="display: inline-block; margin-top: 20px;">Tüm Soruları Göster</a>
+        <a href="<?= BASE_URL ?>sss" class="btn-primary" style="display: inline-block; margin-top: 20px;">Tüm Soruları Göster</a>
     </div>
 </section>
 
