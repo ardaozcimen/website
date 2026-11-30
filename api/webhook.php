@@ -100,10 +100,25 @@ if ($action === 'add_blog') {
     $created_at_input = isset($data['created_at']) ? trim($data['created_at']) : (isset($data['date']) ? trim($data['date']) : '');
     $created_at = !empty($created_at_input) ? date('Y-m-d H:i:s', strtotime($created_at_input)) : date('Y-m-d H:i:s');
 
+    // Kopya koruması: aynı başlık veya aynı adres (slug) zaten varsa yeni kayıt açma.
+    // 200 döner ki Make senaryosu hata vermesin; yazı yayınlanmaz.
+    $dup = $db->prepare("SELECT slug FROM blogs WHERE slug = ? OR title = ? LIMIT 1");
+    $dup->execute([$slug, $title]);
+    $existing_slug = $dup->fetchColumn();
+    if ($existing_slug !== false) {
+        http_response_code(200);
+        echo json_encode(["message" => "Bu başlıkta bir yazı zaten var; kopya eklenmedi.", "status" => "skipped", "slug" => $existing_slug]);
+        exit();
+    }
+
     try {
         $stmt = $db->prepare("INSERT INTO blogs (title, slug, content, seo_title, seo_description, image_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)");
         $stmt->execute([$title, $slug, $content, $seo_title, $seo_description, $local_image_path, $created_at]);
         
+        // Yeni yazıyı Bing/IndexNow'a bildir (başarısız olsa da yayın etkilenmez)
+        require_once __DIR__ . '/../includes/seo.php';
+        @seo_indexnow(['blog/' . $slug, 'blog']);
+
         http_response_code(201);
         echo json_encode(["message" => "Blog başarıyla eklendi.", "status" => "success", "slug" => $slug]);
     } catch (Exception $e) {
@@ -121,6 +136,15 @@ elseif ($action === 'add_faq') {
     if (empty($question) || empty($answer)) {
         http_response_code(400);
         echo json_encode(["message" => "Soru ve cevap alanları zorunludur.", "status" => "error"]);
+        exit();
+    }
+
+    // Kopya koruması: aynı soru zaten varsa ekleme
+    $dupq = $db->prepare("SELECT id FROM faqs WHERE question = ? LIMIT 1");
+    $dupq->execute([$question]);
+    if ($dupq->fetchColumn() !== false) {
+        http_response_code(200);
+        echo json_encode(["message" => "Bu soru zaten var; kopya eklenmedi.", "status" => "skipped"]);
         exit();
     }
 

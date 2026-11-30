@@ -1,6 +1,6 @@
 <?php 
 $seo_title = 'Novafertil\'e Gelirken | Konya Novafertil Tüp Bebek Merkezi';
-$seo_desc = 'Novafertil\'e Gelirken hakkında detaylı bilgi.';
+$seo_desc = "Konya Novafertil Tüp Bebek Merkezi'ne ilk muayene için ne zaman gelmelisiniz, yanınızda neler getirmelisiniz? Adres, telefon ve hazırlık bilgileri.";
 include 'includes/header.php'; 
 include 'includes/sidebar.php'; 
 ?>

@@ -1,5 +1,6 @@
 <?php
 http_response_code(404);
+$robots = 'noindex, follow';
 $seo_title = "404 Sayfa Bulunamadı | Konya Tüp Bebek Merkezi";
 $seo_desc = "Aradığınız sayfa bulunamadı. Konya Tüp Bebek Merkezi ana sayfasına dönebilir veya tedavilerimizi inceleyebilirsiniz.";
 
@@ -32,7 +33,7 @@ if (file_exists($header_path)) {
         <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
             <a href="<?= defined('BASE_URL') ? BASE_URL : '/' ?>" class="btn-primary" style="padding: 12px 25px; border-radius: 8px; text-decoration: none; font-weight: bold;">Ana Sayfaya Dön</a>
             <a href="<?= defined('BASE_URL') ? BASE_URL : '/' ?>#tedaviler" class="btn-secondary" style="padding: 12px 25px; background-color: #fff; color: #2c3e50; border: 2px solid #2c3e50; border-radius: 8px; text-decoration: none; font-weight: bold; transition: 0.3s;">Tedavilerimiz</a>
-            <a href="<?= defined('BASE_URL') ? BASE_URL : '/' ?>blog.php" class="btn-secondary" style="padding: 12px 25px; background-color: #fff; color: #2c3e50; border: 2px solid #2c3e50; border-radius: 8px; text-decoration: none; font-weight: bold; transition: 0.3s;">Blog</a>
+            <a href="<?= defined('BASE_URL') ? BASE_URL : '/' ?>blog" class="btn-secondary" style="padding: 12px 25px; background-color: #fff; color: #2c3e50; border: 2px solid #2c3e50; border-radius: 8px; text-decoration: none; font-weight: bold; transition: 0.3s;">Blog</a>
         </div>
     </div>
 </section>

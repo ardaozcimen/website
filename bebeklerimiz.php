@@ -1,6 +1,6 @@
 <?php 
 // SEO Optimizasyonu
-$seo_title = 'Bebeklerimiz - Op. Dr. Necati Özçimen | Konya Tüp Bebek Merkezi';
+$seo_title = 'Bebeklerimiz | Op. Dr. Necati Özçimen – Konya';
 $seo_desc = 'Op. Dr. Necati Özçimen ve Novafertil Tüp Bebek Merkezi ailesine katılan, tedavi sonrası dünyaya gelen bebeklerimizin mutlu kareleri.';
 
 include 'includes/header.php'; 
@@ -39,7 +39,7 @@ include 'includes/sidebar.php';
                 
                 // Eğer döngü 204. (en son) fotoğrafa ulaştıysa bunu İLETİŞİM LİNKİ olarak bas
                 if ($i == 204) {
-                    echo '<a href="' . BASE_URL . 'iletisim.php" style="display:block; width:100%; height:100%; cursor:pointer;" title="Sıra Sizde! Hemen İletişime Geçin" itemprop="contentUrl">';
+                    echo '<a href="' . BASE_URL . 'iletisim" style="display:block; width:100%; height:100%; cursor:pointer;" title="Sıra Sizde! Hemen İletişime Geçin" itemprop="contentUrl">';
                     echo '<img src="' . $tamResimYolu . '" alt="Sıra Sizde - Konya Tüp Bebek Merkezi" title="Sıra Sizde - Tüp Bebek Tedavisi İçin Randevu Alın" itemprop="thumbnail" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;" onerror="this.parentElement.parentElement.style.display=\'none\';">';
                     echo '</a>';
                     echo '<figcaption itemprop="caption description" style="display:none;">Sıra Sizde! Konya Novafertil Tüp Bebek Merkezi ile Hayalini Hisset.</figcaption>';
@@ -61,7 +61,7 @@ include 'includes/sidebar.php';
         <div class="appointment-callout" style="margin-top: 60px;">
             <h3>Sağlıklı Bir Gebelik Süreci İçin Yanınızdayız</h3>
             <p>Hayallerinizi ertelemeyin. Kişiye özel tedavi planlaması ve detaylı ön görüşme için uzman ekibimizle tanışın.</p>
-            <a href="<?= BASE_URL ?>iletisim.php" class="btn-primary">Hemen Randevu Alın</a>
+            <a href="<?= BASE_URL ?>iletisim" class="btn-primary">Hemen Randevu Alın</a>
         </div>
         
     </div>

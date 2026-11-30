@@ -1,7 +1,7 @@
 <?php 
 // 🚀 SEO Optimizasyonu: Arama motorları için özel başlık ve açıklama
-$seo_title = 'Sıkça Sorulan Sorular | Op. Dr. Necati Özçimen - Konya Tüp Bebek Merkezi';
-$seo_desc = 'Tüp bebek, kısırlık tedavisi ve kadın hastalıkları hakkında en çok merak edilen soruların detaylı cevapları.';
+$seo_title = 'Tüp Bebek Sıkça Sorulan Sorular | Op. Dr. Necati Özçimen';
+$seo_desc = "Konya'da tüp bebek tedavisi, embriyo transferi, yumurta rezervi ve kısırlık hakkında sık sorulan soruların cevapları. Op. Dr. Necati Özçimen.";
 
 include 'includes/header.php'; 
 include 'includes/sidebar.php'; 
@@ -22,7 +22,8 @@ include 'includes/sidebar.php';
     <div class="container">
         <div class="faq-container" style="max-width: 800px; margin: 0 auto;">
             <?php
-            $stmtFaqs = $db->query("SELECT * FROM faqs ORDER BY id ASC");
+            // Aynı soru birden fazla kayıtlıysa yalnızca ilki gösterilir (kopya içerik / şema)
+            $stmtFaqs = $db->query("SELECT f.* FROM faqs f JOIN (SELECT MIN(id) AS id FROM faqs GROUP BY question) u ON u.id = f.id ORDER BY f.id ASC");
             $schema_faqs = [];
             while ($faq = $stmtFaqs->fetch(PDO::FETCH_ASSOC)) {
                 $schema_faqs[] = [

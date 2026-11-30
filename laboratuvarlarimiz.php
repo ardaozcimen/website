@@ -1,6 +1,6 @@
 <?php 
-$seo_title = 'Laboratuvarlarımız | Konya Novafertil Tüp Bebek Merkezi';
-$seo_desc = 'Laboratuvarlarımız hakkında detaylı bilgi.';
+$seo_title = 'Tüp Bebek Laboratuvarı | Konya Novafertil';
+$seo_desc = "Konya Novafertil Tüp Bebek Merkezi embriyoloji laboratuvarı: yumurta ve spermin buluştuğu, embriyonun transfere kadar geliştirildiği tüp bebek laboratuvarı.";
 include 'includes/header.php'; 
 include 'includes/sidebar.php'; 
 ?>

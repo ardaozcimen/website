@@ -1,6 +1,6 @@
 <?php 
-$seo_title = 'KVKK ve Gizlilik Politikası | Konya Novafertil Tüp Bebek Merkezi';
-$seo_desc = 'KVKK ve Gizlilik Politikası hakkında detaylı bilgi.';
+$seo_title = 'KVKK ve Gizlilik Politikası | Konya Novafertil';
+$seo_desc = "Konya Novafertil Tüp Bebek Merkezi kişisel verilerin korunması ve gizlilik politikası: hangi verilerin, hangi amaçla ve nasıl işlendiği.";
 include 'includes/header.php'; 
 include 'includes/sidebar.php'; 
 ?>

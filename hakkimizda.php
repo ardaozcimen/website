@@ -1,8 +1,17 @@
 <?php 
 // 🚀 SEO Optimizasyonu: Arama motorları için özel başlık ve açıklama
-$seo_title = 'Op. Dr. Necati Özçimen Özgeçmişi | Konya Novafertil Tüp Bebek Merkezi';
+$seo_title = 'Op. Dr. Necati Özçimen Kimdir? Özgeçmiş | Konya Tüp Bebek';
 $seo_desc = 'Konya tüp bebek uzmanı Op. Dr. Necati Özçimen\'in eğitim hayatı, klinik tecrübesi ve Novafertil Tüp Bebek Merkezi\'nin kişiye özel infertilite tedavileri hakkında bilgiler.';
 
+$page_schema = [[
+    '@type' => 'ProfilePage',
+    '@id' => 'https://www.konyatupbebek.com/hakkimizda#sayfa',
+    'url' => 'https://www.konyatupbebek.com/hakkimizda',
+    'name' => 'Op. Dr. Necati Özçimen Özgeçmişi',
+    'inLanguage' => 'tr-TR',
+    'mainEntity' => ['@id' => 'https://www.konyatupbebek.com/#doktor'],
+    'isPartOf' => ['@id' => 'https://www.konyatupbebek.com/#website'],
+]];
 include 'includes/header.php'; 
 include 'includes/sidebar.php'; 
 ?>
@@ -10,7 +19,7 @@ include 'includes/sidebar.php';
 <!-- Sayfa Üst Afişi -->
 <div class="page-banner">
     <div class="container">
-        <h1>Hakkımızda</h1>
+        <h1>Op. Dr. Necati Özçimen Hakkında</h1>
         <ul class="breadcrumb">
             <li><a href="<?= BASE_URL ?>">Anasayfa</a></li>
             <li>/</li>
@@ -66,7 +75,7 @@ include 'includes/sidebar.php';
             
             <!-- Merkez Görseli -->
             <div class="contact-map-box" style="box-shadow: none; text-align: center;">
-                <img src="uploads/konya_tup_bebek_necati_ozcimen_novafertil_en_iyi_doktor.webp" alt="Novafertil Konya Tüp Bebek Merkezi" style="max-width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+                <img src="uploads/uzman_doktor.webp" alt="Novafertil Konya Tüp Bebek Merkezi" style="max-width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
             </div>
 
             <!-- SEO Odaklı Merkez Metni -->
@@ -98,7 +107,7 @@ include 'includes/sidebar.php';
         <div class="appointment-callout" style="margin-top: 60px; text-align: center; padding: 40px; border-radius: 12px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
             <h3 style="margin-bottom: 15px; font-size: 26px;">Ailemize Katılın, Hayalinizi Hissedin</h3>
             <p style="font-size: 18px; color: #555; max-width: 800px; margin: 0 auto 25px auto; line-height: 1.6;">Tüp bebek tedavisinde deneyimli kadromuzla tanışmak, süreç hakkında detaylı ön bilgi almak için bizimle iletişime geçmekten çekinmeyin.</p>
-            <a href="<?= BASE_URL ?>iletisim.php" class="btn-primary" style="font-size: 16px; padding: 15px 35px;">Hemen İletişime Geçin</a>
+            <a href="<?= BASE_URL ?>iletisim" class="btn-primary" style="font-size: 16px; padding: 15px 35px;">Hemen İletişime Geçin</a>
         </div>
     </div>
 </section>

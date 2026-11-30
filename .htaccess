@@ -2,6 +2,11 @@ ErrorDocument 404 /404.php
 
 DirectoryIndex index.php
 
+# Güvenlik: şifrelerin durduğu config.php dışarıdan (tarayıcıdan) asla açılamaz
+<Files "config.php">
+    Require all denied
+</Files>
+
 # Güvenlik: db.php dosyasına dışarıdan (tarayıcıdan) erişimi tamamen yasakla
 <Files "db.php">
     Require all denied
@@ -12,9 +17,22 @@ DirectoryIndex index.php
   Options -MultiViews
   RewriteEngine On
 
+  # 0. Tek alan adı (SEO): konyatupbebek.com -> https://www.konyatupbebek.com
+  #    Aynı içeriğin iki farklı adreste görünmesini önler; canonical etiketleri de www adresini gösterir.
+  RewriteCond %{HTTP_HOST} ^konyatupbebek\.com$ [NC]
+  RewriteRule ^ https://www.konyatupbebek.com%{REQUEST_URI} [R=301,L,NE]
+
   # 1. index.php isteklerini kök dizine yönlendir (örn: /index.php -> / veya /konyatupbebek/index.php -> /konyatupbebek/)
   RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^?]*?)index\.php [NC]
   RewriteRule ^ /%1 [R=301,L]
+
+  # 1b. Eski sorgu parametreli adresleri tek adımda temiz adrese yönlendir (SEO: tek canonical adres)
+  #     /detay.php?sayfa=amh veya /detay?sayfa=amh  ->  /detay/amh
+  RewriteCond %{THE_REQUEST} \s/+detay(?:\.php)?\?sayfa=([a-zA-Z0-9-]+)[\s&] [NC]
+  RewriteRule ^ /detay/%1? [R=301,L]
+  #     /blog-detay.php?slug=x veya /blog-detay?slug=x  ->  /blog/x
+  RewriteCond %{THE_REQUEST} \s/+blog-detay(?:\.php)?\?slug=([a-zA-Z0-9-]+)[\s&] [NC]
+  RewriteRule ^ /blog/%1? [R=301,L]
 
   # 2. Doğrudan .php uzantılı tarayıcı isteklerini uzantısız haline 301 yönlendir.
   # (Sadece dışarıdan gelen THE_REQUEST'e bakar, içerideki RewriteRule'ları bozmaz. admin dizinini hariç tutar.)
@@ -66,3 +84,9 @@ RewriteCond %{HTTP:Authorization} ^(.*)
 RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
 </IfModule>
 SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+
+# Bakım/geliştirme klasörleri ve betikler dışarıdan erişilemez
+RedirectMatch 404 ^/(_bakim|scratch|cache)(/|$)
+<FilesMatch "\.(py|sql|db|sqlite|bak|log)$">
+    Require all denied
+</FilesMatch>

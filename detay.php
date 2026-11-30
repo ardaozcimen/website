@@ -1,5 +1,6 @@
 <?php 
 require_once 'db.php';
+require_once 'includes/seo.php';
 
 // Tarayıcıdan gelen 'sayfa' parametresini yakala (Örn: amh)
 $get_slug = isset($_GET['sayfa']) ? $_GET['sayfa'] : '';
@@ -10,9 +11,38 @@ $stmt->execute([$get_slug]);
 $page = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if ($page) {
-    $seo_title = $page['title'] . ' - Op. Dr. Necati Özçimen | Konya Tüp Bebek Merkezi';
-    $clean_content = preg_replace('/\s+/', ' ', strip_tags($page['content']));
-    $seo_desc = mb_substr($clean_content, 0, 155, 'UTF-8') . '...';
+    // Eski adresler (detay.php?sayfa=..., /detay?sayfa=...) kalıcı olarak /detay/slug adresine gider
+    $get_slug = $page['slug'];
+    seo_redirect_to('detay/' . $get_slug);
+    $canonical_path = 'detay/' . $get_slug;
+
+    // Arama sonuçlarında kesilmeyen (≤60 karakter), "Konya" içeren başlıklar
+    $seo_short_titles = [
+        'tup-bebek' => 'Konya Tüp Bebek Tedavisi (IVF)',
+        'asilama' => 'Konya Aşılama (IUI) Tedavisi',
+        'embriyo-dondurma' => 'Embriyo Dondurma – Konya',
+        'genetik-tup-bebek' => 'Genetik Tüp Bebek (PGT) – Konya',
+        'mikro-enjeksiyon' => 'Mikroenjeksiyon (ICSI) – Konya',
+        'rahim-dinlendirme' => 'Rahim Dinlendirme – Konya',
+        'sperm-dondurma' => 'Sperm Dondurma – Konya',
+        'yumurta-dondurma' => 'Yumurta Dondurma – Konya',
+        'amh' => 'Düşük AMH ve Tüp Bebek – Konya',
+        'vajinismus' => 'Vajinismus Tedavisi – Konya',
+        'erken-menopoz' => 'Erken Menopoz ve Gebelik – Konya',
+        'endometriozis' => 'Endometriozis ve Kısırlık – Konya',
+        'aciklanamayan-kisirlik' => 'Açıklanamayan Kısırlık – Konya',
+        'pcos' => 'Polikistik Over (PCOS) – Konya',
+        'septum' => 'Rahim Septumu ve Gebelik – Konya',
+        'cift-rahim' => 'Çift Rahim ve Gebelik – Konya',
+        'tubal-faktor' => 'Tubal Faktör Kısırlık – Konya',
+        'hormonal-bozukluklar' => 'Erkekte Hormonal Kısırlık – Konya',
+        'azospermi' => 'Azospermi ve Mikro TESE – Konya',
+        'klinefelter' => 'Klinefelter Sendromu – Konya',
+        'sperm-dusuklugu' => 'Sperm Sayısı Düşüklüğü – Konya',
+        'varikosel' => 'Varikosel Tedavisi – Konya',
+    ];
+    $seo_title = (isset($seo_short_titles[$get_slug]) ? $seo_short_titles[$get_slug] : $page['title'] . ' – Konya') . ' | Op. Dr. Necati Özçimen';
+    $seo_desc = seo_trim($page['content'], 155);
     
     // SEO Optimizasyonu İçin Sayfaya Özel Görsel Eşleştirme
     $seo_alts = [
@@ -48,39 +78,37 @@ if ($page) {
     }
     
     $current_alt = isset($seo_alts[$get_slug]) ? $seo_alts[$get_slug] : htmlspecialchars($page['title']) . ' - Konya Tüp Bebek';
+    if (file_exists($local_img_path)) {
+        $og_image = seo_url($local_img_path);
+    }
+
+    // Sayfaya özel şema: MedicalWebPage + breadcrumb (klinik/doktor düğümleri header.php'de)
+    $treatment_slugs = ['tup-bebek', 'asilama', 'embriyo-dondurma', 'genetik-tup-bebek', 'mikro-enjeksiyon', 'rahim-dinlendirme', 'sperm-dondurma', 'yumurta-dondurma'];
+    $is_treatment = in_array($get_slug, $treatment_slugs, true);
+    $page_schema = [
+        [
+            '@type' => 'MedicalWebPage',
+            '@id' => seo_url($canonical_path) . '#sayfa',
+            'url' => seo_url($canonical_path),
+            'name' => $page['title'],
+            'description' => $seo_desc,
+            'inLanguage' => 'tr-TR',
+            'image' => isset($og_image) ? $og_image : seo_url('uploads/dr_necati_ozcimen_tup_bebek.webp'),
+            'about' => ['@type' => $is_treatment ? 'MedicalProcedure' : 'MedicalCondition', 'name' => $page['title']],
+            'author' => ['@id' => SITE_URL . '/#doktor'],
+            'publisher' => ['@id' => SITE_URL . '/#klinik'],
+            'isPartOf' => ['@id' => SITE_URL . '/#website'],
+        ],
+        seo_breadcrumb([
+            ['Anasayfa', ''],
+            [$page['title'], $canonical_path],
+        ]),
+    ];
 }
 
 include 'includes/header.php'; 
 include 'includes/sidebar.php'; 
 
-if ($page) {
-    // GEO: MedicalWebPage Schema
-    $medical_schema = [
-        "@context" => "https://schema.org",
-        "@type" => "MedicalWebPage",
-        "name" => htmlspecialchars($page['title']),
-        "description" => $seo_desc,
-        "url" => "https://www.konyatupbebek.com/detay/" . $get_slug,
-        "about" => [
-            "@type" => "MedicalCondition",
-            "name" => htmlspecialchars($page['title'])
-        ],
-        "author" => [
-            "@type" => "Physician",
-            "name" => "Op. Dr. Necati Özçimen",
-            "url" => "https://www.konyatupbebek.com/hakkimizda.php"
-        ],
-        "publisher" => [
-            "@type" => "MedicalClinic",
-            "name" => "Konya Novafertil Tüp Bebek Merkezi",
-            "logo" => [
-                "@type" => "ImageObject",
-                "url" => "https://www.konyatupbebek.com/uploads/dr_necati_ozcimen_tup_bebek.webp"
-            ]
-        ]
-    ];
-    echo "<script type='application/ld+json'>" . json_encode($medical_schema, JSON_UNESCAPED_UNICODE) . "</script>\n";
-}
 
 // Eğer veritabanında böyle bir sayfa yoksa hata ver
 if (!$page) {
@@ -105,18 +133,9 @@ if (!$page) {
     <div class="container single-page-content">
         <div class="content-box">
             <h2><?php echo htmlspecialchars($page['title']); ?> </h2>
-            <img src="<?php echo $current_img; ?>" alt="<?php echo $current_alt; ?>" title="<?php echo $current_alt; ?>" style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+            <img src="<?php echo $current_img; ?>" fetchpriority="high" alt="<?php echo $current_alt; ?>" title="<?php echo $current_alt; ?>" style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
             <p class="lead-text"><?php echo nl2br(htmlspecialchars($page['content'])); ?></p>
             
-            <script type="application/ld+json">
-            {
-              "@context": "https://schema.org",
-              "@type": "MedicalWebPage",
-              "headline": "<?php echo htmlspecialchars($page['title']); ?>",
-              "image": "<?php echo $current_img; ?>",
-              "description": "<?php echo str_replace('"', '\"', $seo_desc); ?>"
-            }
-            </script>
             
             <div class="appointment-callout">
                 <h3>Detaylı Bilgi ve Randevu</h3>

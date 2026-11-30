@@ -1,6 +1,6 @@
 <?php 
-$seo_title = 'Kişisel Verilerin İşlenmesi Aydınlatma Metni | Konya Novafertil Tüp Bebek Merkezi';
-$seo_desc = 'Kişisel Verilerin İşlenmesi Aydınlatma Metni hakkında detaylı bilgi.';
+$seo_title = 'KVKK Aydınlatma Metni | Konya Novafertil';
+$seo_desc = "6698 sayılı KVKK kapsamında Konya Novafertil Tüp Bebek Merkezi'nin hasta ve ziyaretçi kişisel verilerini işleme esaslarına ilişkin aydınlatma metni.";
 include 'includes/header.php'; 
 include 'includes/sidebar.php'; 
 ?>

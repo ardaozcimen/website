@@ -1,73 +1,84 @@
 <?php
+/**
+ * XML site haritası (/sitemap.xml -> sitemap.php, .htaccess)
+ * - Tüm sayfalar canonical (www, uzantısız) adreslerle
+ * - Tedavi sayfaları ve bloglar tekrarsız (aynı slug bir kez)
+ * - lastmod gerçek tarihlerden: dosyanın değiştirilme tarihi / yazının yayın tarihi
+ */
 require_once 'db.php';
+require_once 'includes/seo.php';
 
-// Set the content type to XML
-header("Content-Type: application/xml; charset=utf-8");
+header('Content-Type: application/xml; charset=utf-8');
+
+$urls = [];
+
+function sitemap_add(array &$urls, $path, $lastmod = null)
+{
+    $urls[] = ['loc' => seo_url($path), 'lastmod' => $lastmod];
+}
+
+function file_date($file)
+{
+    return file_exists($file) ? date('Y-m-d', filemtime($file)) : null;
+}
+
+// Statik sayfalar (yol => dosya)
+$static = [
+    '' => 'index.php',
+    'hakkimizda' => 'hakkimizda.php',
+    'blog' => 'blog.php',
+    'tup-bebek-tedavi-asamalari' => 'tup-bebek-tedavi-asamalari.php',
+    'laboratuvarlarimiz' => 'laboratuvarlarimiz.php',
+    'novafertile-gelirken' => 'novafertile-gelirken.php',
+    'sss' => 'sss.php',
+    'bebeklerimiz' => 'bebeklerimiz.php',
+    'haberler' => 'haberler.php',
+    'iletisim' => 'iletisim.php',
+    'kvkk-ve-gizlilik-politikasi' => 'kvkk-ve-gizlilik-politikasi.php',
+    'kisisel-verilerin-islenmesi-aydinlatma-metni' => 'kisisel-verilerin-islenmesi-aydinlatma-metni.php',
+    'kvkk-basvuru-formu' => 'kvkk-basvuru-formu.php',
+];
+
+// Blog listesinin tarihi = en yeni yazının tarihi
+$latest_blog = null;
+try {
+    $latest_blog = $db->query("SELECT MAX(created_at) FROM blogs")->fetchColumn();
+} catch (Exception $e) {
+}
+
+foreach ($static as $path => $file) {
+    $lastmod = file_date($file);
+    if (($path === '' || $path === 'blog') && $latest_blog) {
+        $lastmod = max($lastmod, date('Y-m-d', strtotime($latest_blog)));
+    }
+    sitemap_add($urls, $path, $lastmod);
+}
+
+// Tedavi / kısırlık nedeni sayfaları (tekrarsız)
+try {
+    $detay_date = file_date('detay.php');
+    foreach ($db->query("SELECT DISTINCT slug FROM pages ORDER BY slug") as $row) {
+        sitemap_add($urls, 'detay/' . $row['slug'], $detay_date);
+    }
+} catch (Exception $e) {
+}
+
+// Blog yazıları (her slug bir kez, yayın tarihiyle)
+try {
+    $stmt = $db->query("SELECT slug, MIN(created_at) AS created_at FROM blogs WHERE slug IS NOT NULL AND slug <> '' GROUP BY slug ORDER BY created_at DESC");
+    foreach ($stmt as $row) {
+        sitemap_add($urls, 'blog/' . $row['slug'], date('Y-m-d', strtotime($row['created_at'])));
+    }
+} catch (Exception $e) {
+}
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-
-// Function to generate a url node
-function addUrl($loc, $lastmod = '', $changefreq = 'weekly', $priority = '0.8') {
-    global $isLocal;
-    
-    // For local env testing, BASE_URL is /konyatupbebek/, we want full absolute URLs in sitemap
-    $domain = "https://www.konyatupbebek.com";
-    if ($isLocal) {
-        $domain = "http://localhost"; 
+foreach ($urls as $u) {
+    echo "  <url>\n    <loc>" . htmlspecialchars($u['loc'], ENT_XML1) . "</loc>\n";
+    if (!empty($u['lastmod'])) {
+        echo "    <lastmod>" . $u['lastmod'] . "</lastmod>\n";
     }
-    
-    $fullUrl = $domain . BASE_URL . ltrim($loc, '/');
-    
-    echo "  <url>\n";
-    echo "    <loc>" . htmlspecialchars($fullUrl) . "</loc>\n";
-    if (!empty($lastmod)) {
-        echo "    <lastmod>" . $lastmod . "</lastmod>\n";
-    }
-    echo "    <changefreq>" . $changefreq . "</changefreq>\n";
-    echo "    <priority>" . $priority . "</priority>\n";
     echo "  </url>\n";
 }
-
-$today = date('Y-m-d');
-
-// Static Pages
-addUrl('', $today, 'daily', '1.0'); // index
-addUrl('hakkimizda', $today, 'monthly', '0.8');
-addUrl('blog', $today, 'daily', '0.9');
-addUrl('bebeklerimiz', $today, 'monthly', '0.8');
-addUrl('sss', $today, 'monthly', '0.8');
-addUrl('iletisim', $today, 'monthly', '0.9');
-addUrl('laboratuvarlarimiz', $today, 'monthly', '0.8');
-addUrl('novafertile-gelirken', $today, 'monthly', '0.8');
-addUrl('kvkk-ve-gizlilik-politikasi', $today, 'yearly', '0.5');
-addUrl('kisisel-verilerin-islenmesi-aydinlatma-metni', $today, 'yearly', '0.5');
-addUrl('kvkk-basvuru-formu', $today, 'yearly', '0.5');
-
-// Detay Pages (Treatments / Causes) - Dynamically fetched from database
-try {
-    $stmt = $db->query("SELECT slug FROM pages");
-    $pages = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    
-    foreach ($pages as $page) {
-        addUrl('detay/' . $page['slug'], $today, 'monthly', '0.8');
-    }
-} catch (Exception $e) {
-    // Graceful fallback
-}
-
-// Dynamic Blog Pages
-try {
-    $stmt = $db->query("SELECT slug, updated_at, created_at FROM blogs ORDER BY id DESC");
-    $blogs = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    
-    foreach ($blogs as $blog) {
-        $lastmod = !empty($blog['updated_at']) ? date('Y-m-d', strtotime($blog['updated_at'])) : date('Y-m-d', strtotime($blog['created_at']));
-        addUrl('blog/' . $blog['slug'], $lastmod, 'weekly', '0.9');
-    }
-} catch (Exception $e) {
-    // If table doesn't exist or error occurs, skip gracefully
-}
-
 echo '</urlset>';
-?>
