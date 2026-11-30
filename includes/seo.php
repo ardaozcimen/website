@@ -178,3 +178,39 @@ function seo_jsonld(array $nodes)
     );
     echo "<script type=\"application/ld+json\">\n" . $json . "\n</script>\n";
 }
+
+/**
+ * IndexNow: yeni/değişen adresleri Bing ve IndexNow destekleyen arama motorlarına bildirir.
+ * (ChatGPT araması ve Copilot Bing dizinini kullanır.) Anahtar gizli değildir;
+ * doğrulama için kökteki b4e6a31d82371b38637a83e9907fc098.txt dosyasında herkese açık durur.
+ */
+if (!defined('INDEXNOW_KEY')) {
+    define('INDEXNOW_KEY', 'b4e6a31d82371b38637a83e9907fc098');
+}
+
+function seo_indexnow(array $paths)
+{
+    if (empty($paths) || !function_exists('curl_init')) {
+        return false;
+    }
+    $payload = json_encode([
+        'host' => 'www.konyatupbebek.com',
+        'key' => INDEXNOW_KEY,
+        'keyLocation' => seo_url(INDEXNOW_KEY . '.txt'),
+        'urlList' => array_values(array_map('seo_url', $paths)),
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    $ch = curl_init('https://api.indexnow.org/indexnow');
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => $payload,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json; charset=utf-8'],
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 3,
+        CURLOPT_TIMEOUT => 5,
+    ]);
+    curl_exec($ch);
+    $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    return $code >= 200 && $code < 300;
+}
+

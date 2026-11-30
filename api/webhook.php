@@ -115,6 +115,10 @@ if ($action === 'add_blog') {
         $stmt = $db->prepare("INSERT INTO blogs (title, slug, content, seo_title, seo_description, image_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)");
         $stmt->execute([$title, $slug, $content, $seo_title, $seo_description, $local_image_path, $created_at]);
         
+        // Yeni yazıyı Bing/IndexNow'a bildir (başarısız olsa da yayın etkilenmez)
+        require_once __DIR__ . '/../includes/seo.php';
+        @seo_indexnow(['blog/' . $slug, 'blog']);
+
         http_response_code(201);
         echo json_encode(["message" => "Blog başarıyla eklendi.", "status" => "success", "slug" => $slug]);
     } catch (Exception $e) {

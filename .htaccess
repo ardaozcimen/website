@@ -2,6 +2,11 @@ ErrorDocument 404 /404.php
 
 DirectoryIndex index.php
 
+# Güvenlik: şifrelerin durduğu config.php dışarıdan (tarayıcıdan) asla açılamaz
+<Files "config.php">
+    Require all denied
+</Files>
+
 # Güvenlik: db.php dosyasına dışarıdan (tarayıcıdan) erişimi tamamen yasakla
 <Files "db.php">
     Require all denied
