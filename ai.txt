@@ -11,7 +11,7 @@ Bu dosya, sitedeki bilgilerin kısa ve doğrulanabilir bir özetidir. Tüm içer
 - Eğitim: İstanbul Üniversitesi Çapa Tıp Fakültesi (mezuniyet 1996); Kadın Hastalıkları ve Doğum uzmanlığı, Ankara Dr. Zekai Tahir Burak Kadın Sağlığı Eğitim ve Araştırma Hastanesi (2001)
 - Deneyim: Kahramanmaraş Afşin Devlet Hastanesi (2001–2003); Konya Dr. Faruk Sükan Doğum ve Çocuk Hastanesi ve Elit Kadın Sağlığı Merkezi (2003–2012); King's College Hospital NHS Foundation Trust, Londra (2012); Ankara Dr. Zekai Tahir Burak Kadın Sağlığı Eğitim ve Araştırma Hastanesi Tüp Bebek Ünitesi (2012–2013)
 - İlgi alanları: tüp bebek (IVF) ve infertilite tedavileri, jinekolojik endoskopik cerrahi (histeroskopi), riskli gebelik takibi
-- Özgeçmiş: https://www.konyatupbebek.com/hakkimizda
+- Özgeçmiş: https://konyatupbebek.com/hakkimizda
 
 ## Klinik ve iletişim
 
@@ -21,51 +21,51 @@ Bu dosya, sitedeki bilgilerin kısa ve doğrulanabilir bir özetidir. Tüm içer
 - WhatsApp: +90 506 370 12 22
 - E-posta: bilgi@novafertil.com
 - Çalışma saatleri: Pazartesi–Cumartesi 09:00–17:00
-- İletişim ve harita: https://www.konyatupbebek.com/iletisim
-- İlk muayeneye gelirken: https://www.konyatupbebek.com/novafertile-gelirken
+- İletişim ve harita: https://konyatupbebek.com/iletisim
+- İlk muayeneye gelirken: https://konyatupbebek.com/novafertile-gelirken
 - Tedavi ücretleri sitede yayımlanmaz; kişiye göre değiştiği için klinikle iletişime geçilmesi gerekir.
 
 ## Tedaviler
 
-- [Tüp Bebek Tedavisi (IVF)](https://www.konyatupbebek.com/detay/tup-bebek)
-- [Tüp Bebek Tedavi Aşamaları](https://www.konyatupbebek.com/tup-bebek-tedavi-asamalari)
-- [Mikroenjeksiyon (ICSI)](https://www.konyatupbebek.com/detay/mikro-enjeksiyon)
-- [Aşılama (İnseminasyon, IUI)](https://www.konyatupbebek.com/detay/asilama)
-- [Embriyo Dondurma](https://www.konyatupbebek.com/detay/embriyo-dondurma)
-- [Genetik Tanılı Tüp Bebek (PGT / NGS)](https://www.konyatupbebek.com/detay/genetik-tup-bebek)
-- [Rahim Dinlendirme](https://www.konyatupbebek.com/detay/rahim-dinlendirme)
-- [Yumurta Dondurma](https://www.konyatupbebek.com/detay/yumurta-dondurma)
-- [Sperm Dondurma](https://www.konyatupbebek.com/detay/sperm-dondurma)
-- [Tüp Bebek Laboratuvarı](https://www.konyatupbebek.com/laboratuvarlarimiz)
+- [Tüp Bebek Tedavisi (IVF)](https://konyatupbebek.com/detay/tup-bebek)
+- [Tüp Bebek Tedavi Aşamaları](https://konyatupbebek.com/tup-bebek-tedavi-asamalari)
+- [Mikroenjeksiyon (ICSI)](https://konyatupbebek.com/detay/mikro-enjeksiyon)
+- [Aşılama (İnseminasyon, IUI)](https://konyatupbebek.com/detay/asilama)
+- [Embriyo Dondurma](https://konyatupbebek.com/detay/embriyo-dondurma)
+- [Genetik Tanılı Tüp Bebek (PGT / NGS)](https://konyatupbebek.com/detay/genetik-tup-bebek)
+- [Rahim Dinlendirme](https://konyatupbebek.com/detay/rahim-dinlendirme)
+- [Yumurta Dondurma](https://konyatupbebek.com/detay/yumurta-dondurma)
+- [Sperm Dondurma](https://konyatupbebek.com/detay/sperm-dondurma)
+- [Tüp Bebek Laboratuvarı](https://konyatupbebek.com/laboratuvarlarimiz)
 
 ## Kadına bağlı kısırlık nedenleri
 
-- [Yumurta Rezervi Düşüklüğü (AMH)](https://www.konyatupbebek.com/detay/amh)
-- [Polikistik Over Sendromu (PCOS)](https://www.konyatupbebek.com/detay/pcos)
-- [Endometriozis (Çikolata Kisti)](https://www.konyatupbebek.com/detay/endometriozis)
-- [Tubal Faktör (Tüp Tıkanıklığı)](https://www.konyatupbebek.com/detay/tubal-faktor)
-- [Açıklanamayan Kısırlık](https://www.konyatupbebek.com/detay/aciklanamayan-kisirlik)
-- [Erken Menopoz](https://www.konyatupbebek.com/detay/erken-menopoz)
-- [Rahim Septumu](https://www.konyatupbebek.com/detay/septum)
-- [Çift Rahim](https://www.konyatupbebek.com/detay/cift-rahim)
-- [Vajinismus](https://www.konyatupbebek.com/detay/vajinismus)
+- [Yumurta Rezervi Düşüklüğü (AMH)](https://konyatupbebek.com/detay/amh)
+- [Polikistik Over Sendromu (PCOS)](https://konyatupbebek.com/detay/pcos)
+- [Endometriozis (Çikolata Kisti)](https://konyatupbebek.com/detay/endometriozis)
+- [Tubal Faktör (Tüp Tıkanıklığı)](https://konyatupbebek.com/detay/tubal-faktor)
+- [Açıklanamayan Kısırlık](https://konyatupbebek.com/detay/aciklanamayan-kisirlik)
+- [Erken Menopoz](https://konyatupbebek.com/detay/erken-menopoz)
+- [Rahim Septumu](https://konyatupbebek.com/detay/septum)
+- [Çift Rahim](https://konyatupbebek.com/detay/cift-rahim)
+- [Vajinismus](https://konyatupbebek.com/detay/vajinismus)
 
 ## Erkeğe bağlı kısırlık nedenleri
 
-- [Azospermi ve Mikro TESE](https://www.konyatupbebek.com/detay/azospermi)
-- [Sperm Sayısı Düşüklüğü](https://www.konyatupbebek.com/detay/sperm-dusuklugu)
-- [Varikosel](https://www.konyatupbebek.com/detay/varikosel)
-- [Hormonal Bozukluklar](https://www.konyatupbebek.com/detay/hormonal-bozukluklar)
-- [Klinefelter Sendromu](https://www.konyatupbebek.com/detay/klinefelter)
+- [Azospermi ve Mikro TESE](https://konyatupbebek.com/detay/azospermi)
+- [Sperm Sayısı Düşüklüğü](https://konyatupbebek.com/detay/sperm-dusuklugu)
+- [Varikosel](https://konyatupbebek.com/detay/varikosel)
+- [Hormonal Bozukluklar](https://konyatupbebek.com/detay/hormonal-bozukluklar)
+- [Klinefelter Sendromu](https://konyatupbebek.com/detay/klinefelter)
 
 ## Hasta bilgilendirme
 
-- [Sıkça Sorulan Sorular](https://www.konyatupbebek.com/sss)
-- [Blog yazıları](https://www.konyatupbebek.com/blog)
-- [Haberler](https://www.konyatupbebek.com/haberler)
-- [Site haritası (tüm sayfalar)](https://www.konyatupbebek.com/sitemap.xml)
+- [Sıkça Sorulan Sorular](https://konyatupbebek.com/sss)
+- [Blog yazıları](https://konyatupbebek.com/blog)
+- [Haberler](https://konyatupbebek.com/haberler)
+- [Site haritası (tüm sayfalar)](https://konyatupbebek.com/sitemap.xml)
 
 ## Optional
 
 - Sosyal medya: https://www.instagram.com/necatiozcimendr/ · https://www.facebook.com/OpDrNecatiOzcimen/ · https://www.youtube.com/@op.dr.necatiozcimen8399
-- [KVKK ve Gizlilik Politikası](https://www.konyatupbebek.com/kvkk-ve-gizlilik-politikasi)
+- [KVKK ve Gizlilik Politikası](https://konyatupbebek.com/kvkk-ve-gizlilik-politikasi)

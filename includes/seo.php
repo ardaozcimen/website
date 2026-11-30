@@ -10,7 +10,7 @@
  */
 
 if (!defined('SITE_URL')) {
-    define('SITE_URL', 'https://www.konyatupbebek.com');
+    define('SITE_URL', 'https://konyatupbebek.com');
 }
 
 /** Site içi göreli bir yolu tam (canonical) adrese çevirir. */
@@ -194,7 +194,7 @@ function seo_indexnow(array $paths)
         return false;
     }
     $payload = json_encode([
-        'host' => 'www.konyatupbebek.com',
+        'host' => 'konyatupbebek.com',
         'key' => INDEXNOW_KEY,
         'keyLocation' => seo_url(INDEXNOW_KEY . '.txt'),
         'urlList' => array_values(array_map('seo_url', $paths)),

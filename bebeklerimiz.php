@@ -48,7 +48,7 @@ include 'includes/sidebar.php';
                 else {
                     // loading="lazy" özelliği resimlerin aynı anda yüklenip siteyi dondurmasını engeller
                     echo '<img src="' . $tamResimYolu . '" alt="' . $altMetni . '" title="' . $altMetni . '" itemprop="thumbnail" loading="lazy" onerror="this.parentElement.style.display=\'none\';">';
-                    echo '<meta itemprop="contentUrl" content="' . 'https://www.konyatupbebek.com' . $tamResimYolu . '">';
+                    echo '<meta itemprop="contentUrl" content="' . 'https://konyatupbebek.com' . $tamResimYolu . '">';
                     echo '<figcaption itemprop="caption description" style="display:none;">' . $altMetni . '</figcaption>';
                 }
                 
