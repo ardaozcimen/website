@@ -16,9 +16,10 @@ INSERT INTO pages_temiz SELECT DISTINCT slug, title, content FROM pages;
 DELETE FROM pages_temiz WHERE slug = 'genetik-tup-bebek' AND title <> 'NGS/Genetik Tüp Bebek';
 
 -- 2) Sık sorulan sorular: aynı soru birden fazla kez kayıtlıysa ilki kalır
+--    (MD5 ile gruplanır: uzun metinlerde max_sort_length / sort buffer sorunlarını önler)
 DELETE f FROM faqs f
-JOIN (SELECT question, MIN(id) AS keep_id FROM faqs GROUP BY question) k
-  ON k.question = f.question AND f.id <> k.keep_id;
+JOIN (SELECT MD5(question) h, MIN(id) AS keep_id FROM faqs GROUP BY MD5(question)) k
+  ON k.h = MD5(f.question) AND f.id <> k.keep_id;
 
 -- 3) Bloglar: aynı adrese (slug) sahip kayıtlardan yalnızca ilki görünür; diğerleri silinir
 DELETE b FROM blogs b
@@ -27,11 +28,14 @@ JOIN (SELECT slug, MIN(id) AS keep_id FROM blogs GROUP BY slug) k
 
 -- 4) Hasta yorumları (sitede kullanılmıyor): birebir aynı olan kopyalar
 DELETE t FROM testimonials t
-JOIN (SELECT patient_name, message, MIN(id) AS keep_id FROM testimonials GROUP BY patient_name, message) k
-  ON k.patient_name = t.patient_name AND k.message = t.message AND t.id <> k.keep_id;
+JOIN (SELECT MD5(CONCAT(patient_name,'|',message)) h, MIN(id) AS keep_id FROM testimonials GROUP BY MD5(CONCAT(patient_name,'|',message))) k
+  ON k.h = MD5(CONCAT(t.patient_name,'|',t.message)) AND t.id <> k.keep_id;
 
 COMMIT;
 
 -- 5) pages tablosunu temiz olanla değiştir (RENAME tek adımda yapılır)
 RENAME TABLE pages TO pages_eski_kopyali, pages_temiz TO pages;
 -- Site sorunsuz çalışıyorsa daha sonra: DROP TABLE pages_eski_kopyali;
+
+-- CANLIDA ÇALIŞTIRILDI: 30.11.2026 09:35 (öncesinde yedek: konyatup_2026-11-30_09-33-29.sql.zip, Plesk ana dizin)
+-- Sonuç: pages 44->22, faqs 178->144, blogs 177->143, testimonials 24->12. Eski tablo pages_eski_kopyali olarak duruyor.
