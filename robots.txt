@@ -22,4 +22,4 @@ Disallow: /cache/
 Disallow: /_bakim/
 Allow: /
 
-Sitemap: https://www.konyatupbebek.com/sitemap.xml
+Sitemap: https://konyatupbebek.com/sitemap.xml

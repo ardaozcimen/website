@@ -5,12 +5,12 @@ $seo_desc = 'Konya tüp bebek uzmanı Op. Dr. Necati Özçimen\'in eğitim hayat
 
 $page_schema = [[
     '@type' => 'ProfilePage',
-    '@id' => 'https://www.konyatupbebek.com/hakkimizda#sayfa',
-    'url' => 'https://www.konyatupbebek.com/hakkimizda',
+    '@id' => 'https://konyatupbebek.com/hakkimizda#sayfa',
+    'url' => 'https://konyatupbebek.com/hakkimizda',
     'name' => 'Op. Dr. Necati Özçimen Özgeçmişi',
     'inLanguage' => 'tr-TR',
-    'mainEntity' => ['@id' => 'https://www.konyatupbebek.com/#doktor'],
-    'isPartOf' => ['@id' => 'https://www.konyatupbebek.com/#website'],
+    'mainEntity' => ['@id' => 'https://konyatupbebek.com/#doktor'],
+    'isPartOf' => ['@id' => 'https://konyatupbebek.com/#website'],
 ]];
 include 'includes/header.php'; 
 include 'includes/sidebar.php'; 

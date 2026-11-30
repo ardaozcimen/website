@@ -17,10 +17,12 @@ DirectoryIndex index.php
   Options -MultiViews
   RewriteEngine On
 
-  # 0. Tek alan adı (SEO): konyatupbebek.com -> https://www.konyatupbebek.com
-  #    Aynı içeriğin iki farklı adreste görünmesini önler; canonical etiketleri de www adresini gösterir.
-  RewriteCond %{HTTP_HOST} ^konyatupbebek\.com$ [NC]
-  RewriteRule ^ https://www.konyatupbebek.com%{REQUEST_URI} [R=301,L,NE]
+  # 0. Tek alan adı (SEO): www.konyatupbebek.com -> https://konyatupbebek.com
+  #    Google sitenin www'suz adresini dizine eklemiş (Search Console mülkü de www'suz); aynı içerik iki adreste görünmesin.
+  #    /api/ hariç: Make otomasyonu webhook'a www adresinden POST atıyor, yönlendirme POST'u bozar.
+  RewriteCond %{HTTP_HOST} ^www\.konyatupbebek\.com$ [NC]
+  RewriteCond %{REQUEST_URI} !^/api/ [NC]
+  RewriteRule ^ https://konyatupbebek.com%{REQUEST_URI} [R=301,L,NE]
 
   # 1. index.php isteklerini kök dizine yönlendir (örn: /index.php -> / veya /konyatupbebek/index.php -> /konyatupbebek/)
   RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^?]*?)index\.php [NC]
