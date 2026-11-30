@@ -106,15 +106,16 @@ if ($page) {
     ];
 }
 
-include 'includes/header.php'; 
-include 'includes/sidebar.php'; 
-
-
-// Eğer veritabanında böyle bir sayfa yoksa hata ver
+// Veritabanında böyle bir sayfa yoksa gerçek 404 döndür (başlık basılmadan önce; aksi halde "soft 404" olur)
 if (!$page) {
     include '404.php';
     exit;
-} else {
+}
+
+include 'includes/header.php'; 
+include 'includes/sidebar.php'; 
+
+{
     // Sayfa bulunduysa içeriği ekrana bas
 ?>
 
