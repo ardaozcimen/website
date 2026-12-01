@@ -1,3 +1,4 @@
+</main>
 <footer id="iletisim" class="main-footer-area">
     <div class="container footer-grid">
         <div class="footer-info">
@@ -11,6 +12,9 @@
             <ul>
                 <li><a href="<?= BASE_URL ?>">Anasayfa</a></li>
                 <li><a href="<?= BASE_URL ?>hakkimizda">Hakkımızda</a></li>
+                <li><a href="<?= BASE_URL ?>detay/tup-bebek">Konya Tüp Bebek</a></li>
+                <li><a href="<?= BASE_URL ?>kisirlik-tedavisi">Kısırlık Tedavisi</a></li>
+                <li><a href="<?= BASE_URL ?>tup-bebek-fiyatlari">Tüp Bebek Fiyatları ve SGK</a></li>
                 <li><a href="<?= BASE_URL ?>#galeri">Galeri</a></li>
                 <li><a href="<?= BASE_URL ?>iletisim">İletişim</a></li>
             </ul>
@@ -28,7 +32,7 @@
     </div>
 </footer>
 
-<a href="https://api.whatsapp.com/send?phone=905063701222" class="floating-whatsapp" target="_blank" rel="noopener noreferrer">
+<a href="https://api.whatsapp.com/send?phone=905063701222" class="floating-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile yazın">
     <svg viewBox="0 0 32 32" width="35" height="35" fill="white">
         <path d="M16.002 0c-8.837 0-16.002 7.163-16.002 16.001 0 2.915.786 5.652 2.158 8.056l-2.158 7.943 8.136-2.133c2.348 1.258 4.996 1.986 7.866 1.986 8.836 0 16-7.165 16-16.003s-7.164-16.001-16-16.001zm0 29.176c-2.484 0-4.836-.632-6.902-1.74l-.496-.264-5.11 1.341 1.36-4.98-.29-.462c-1.228-1.964-1.916-4.24-1.916-6.685 0-7.371 5.998-13.369 13.368-13.369 7.372 0 13.37 5.998 13.37 13.369 0 7.37-5.998 13.368-13.37 13.368zm7.332-9.98c-.402-.202-2.383-1.178-2.753-1.312-.37-.134-.64-.202-.91.202-.27.402-1.04 1.312-1.275 1.58-.235.27-.47.302-.872.102-3.155-1.583-4.606-3.155-6.046-6.052-.204-.41-.02-.63.18-.83.18-.18.402-.47.604-.705.202-.235.27-.402.402-.672.134-.27.067-.504-.034-.705-.102-.202-.91-2.196-1.246-3.004-.33-.787-.665-.68-.91-.692-.235-.011-.504-.011-.773-.011s-.705.101-1.075.504c-.37.402-1.411 1.378-1.411 3.36 0 1.982 1.445 3.902 1.646 4.17.202.27 2.846 4.347 6.896 6.095.962.415 1.713.662 2.298.847.964.306 1.84.262 2.532.16.776-.115 2.383-.974 2.718-1.915.335-.94.335-1.745.235-1.915-.101-.168-.37-.27-.772-.47z"/>
     </svg>

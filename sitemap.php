@@ -34,6 +34,8 @@ $static = [
     'bebeklerimiz' => 'bebeklerimiz.php',
     'haberler' => 'haberler.php',
     'iletisim' => 'iletisim.php',
+    'kisirlik-tedavisi' => 'kisirlik-tedavisi.php',
+    'tup-bebek-fiyatlari' => 'tup-bebek-fiyatlari.php',
     'kvkk-ve-gizlilik-politikasi' => 'kvkk-ve-gizlilik-politikasi.php',
     'kisisel-verilerin-islenmesi-aydinlatma-metni' => 'kisisel-verilerin-islenmesi-aydinlatma-metni.php',
     'kvkk-basvuru-formu' => 'kvkk-basvuru-formu.php',
@@ -65,7 +67,7 @@ try {
 
 // Blog yazıları (her slug bir kez, yayın tarihiyle)
 try {
-    $stmt = $db->query("SELECT slug, MIN(created_at) AS created_at FROM blogs WHERE slug IS NOT NULL AND slug <> '' GROUP BY slug ORDER BY created_at DESC");
+    $stmt = $db->query("SELECT slug, MIN(created_at) AS created_at FROM blogs WHERE slug IS NOT NULL AND slug <> '' AND " . seo_blog_gizli_sql('slug') . " GROUP BY slug ORDER BY created_at DESC");
     foreach ($stmt as $row) {
         sitemap_add($urls, 'blog/' . $row['slug'], date('Y-m-d', strtotime($row['created_at'])));
     }

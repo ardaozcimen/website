@@ -3,7 +3,7 @@
 <nav class="sidebar-menu" id="sidebarMenu">
     <div class="sidebar-header">
         <h3>MENÜ</h3>
-        <button class="close-btn" onclick="toggleSidebar()">&times;</button>
+        <button class="close-btn" onclick="toggleSidebar()" aria-label="Menüyü kapat">&times;</button>
     </div>
     <ul class="menu-list">
         <li><a href="<?= BASE_URL ?>">Anasayfa</a></li>
@@ -43,6 +43,8 @@
         
         <li class="menu-title">Tüp Bebek Merkezi</li>
         <li><a href="<?= BASE_URL ?>detay/tup-bebek">Tüp Bebek Süreci</a></li>
+        <li><a href="<?= BASE_URL ?>kisirlik-tedavisi">Kısırlık Tedavisi</a></li>
+        <li><a href="<?= BASE_URL ?>tup-bebek-fiyatlari">Tüp Bebek Fiyatları ve SGK</a></li>
         <li><a href="<?= BASE_URL ?>bebeklerimiz">Bebeklerimiz</a></li>
         <li><a href="<?= BASE_URL ?>tup-bebek-tedavi-asamalari" onclick="toggleSidebar()">Tüp Bebek Tedavi Aşamaları</a></li>
         
@@ -65,3 +67,4 @@ function toggleSidebar() {
     if(burger) burger.classList.toggle('open');
 }
 </script>
+<main id="icerik">

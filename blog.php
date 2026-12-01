@@ -25,7 +25,7 @@ include 'includes/sidebar.php';
         <div class="blog-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px;">
             <?php
             // Aynı adrese (slug) sahip kopyalar tek kez listelenir: /blog/slug hangi kaydı gösteriyorsa o
-            $stmt = $db->query("SELECT b.* FROM blogs b JOIN (SELECT MIN(id) AS id FROM blogs GROUP BY slug) f ON f.id = b.id ORDER BY b.created_at DESC, b.id DESC");
+            $stmt = $db->query("SELECT b.* FROM blogs b JOIN (SELECT MIN(id) AS id FROM blogs GROUP BY slug) f ON f.id = b.id WHERE " . seo_blog_gizli_sql() . " ORDER BY b.created_at DESC, b.id DESC");
             $blogs = $stmt->fetchAll(PDO::FETCH_ASSOC);
             if (count($blogs) > 0) {
                 foreach ($blogs as $blog) {

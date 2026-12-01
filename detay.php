@@ -82,6 +82,13 @@ if ($page) {
         $og_image = seo_url($local_img_path);
     }
 
+    // Ek bilgilendirici içerik (Kısaca, bölümler, SSS) - includes/tedavi-ek.php
+    $tedavi_ek_tum = include __DIR__ . '/includes/tedavi-ek.php';
+    $ek = isset($tedavi_ek_tum[$get_slug]) ? $tedavi_ek_tum[$get_slug] : null;
+    if ($ek && !empty($ek['kisaca'])) {
+        $seo_desc = seo_trim($ek['kisaca'], 155);
+    }
+
     // Sayfaya özel şema: MedicalWebPage + breadcrumb (klinik/doktor düğümleri header.php'de)
     $treatment_slugs = ['tup-bebek', 'asilama', 'embriyo-dondurma', 'genetik-tup-bebek', 'mikro-enjeksiyon', 'rahim-dinlendirme', 'sperm-dondurma', 'yumurta-dondurma'];
     $is_treatment = in_array($get_slug, $treatment_slugs, true);
@@ -104,6 +111,22 @@ if ($page) {
             [$page['title'], $canonical_path],
         ]),
     ];
+    $page_schema[0]['dateModified'] = date('c', filemtime(__DIR__ . '/includes/tedavi-ek.php'));
+    if ($ek && !empty($ek['sss'])) {
+        $faq_nodes = [];
+        foreach ($ek['sss'] as $qa) {
+            $faq_nodes[] = [
+                '@type' => 'Question',
+                'name' => $qa[0],
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $qa[1]],
+            ];
+        }
+        $page_schema[] = [
+            '@type' => 'FAQPage',
+            '@id' => seo_url($canonical_path) . '#sss',
+            'mainEntity' => $faq_nodes,
+        ];
+    }
 }
 
 // Veritabanında böyle bir sayfa yoksa gerçek 404 döndür (başlık basılmadan önce; aksi halde "soft 404" olur)
@@ -134,8 +157,48 @@ include 'includes/sidebar.php';
     <div class="container single-page-content">
         <div class="content-box">
             <h2><?php echo htmlspecialchars($page['title']); ?> </h2>
+            <?php if (!empty($ek['kisaca'])): ?>
+            <div class="kisaca-kutu" style="background:#f3f8fb;border-left:4px solid #1a6fa3;padding:16px 20px;border-radius:8px;margin:0 0 20px;">
+                <p style="margin:0;"><strong>Kısaca:</strong> <?= htmlspecialchars($ek['kisaca']) ?></p>
+            </div>
+            <?php endif; ?>
             <img src="<?php echo $current_img; ?>" fetchpriority="high" alt="<?php echo $current_alt; ?>" title="<?php echo $current_alt; ?>" style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
             <p class="lead-text"><?php echo nl2br(htmlspecialchars($page['content'])); ?></p>
+
+            <?php if ($ek): ?>
+            <div class="tedavi-ek">
+                <?php foreach ($ek['bolumler'] as $b): ?>
+                <h2><?= htmlspecialchars($b[0]) ?></h2>
+                <?= $b[1] ?>
+                <?php endforeach; ?>
+
+                <?php if (!empty($ek['sss'])): ?>
+                <h2>Sık Sorulan Sorular</h2>
+                <?php foreach ($ek['sss'] as $qa): ?>
+                <h3><?= htmlspecialchars($qa[0]) ?></h3>
+                <p><?= htmlspecialchars($qa[1]) ?></p>
+                <?php endforeach; ?>
+                <?php endif; ?>
+
+                <?php
+                $ilgili_adlar = [];
+                foreach ($db->query("SELECT slug, MIN(title) AS title FROM pages GROUP BY slug") as $r) {
+                    $ilgili_adlar[$r['slug']] = $r['title'];
+                }
+                if (!empty($ek['ilgili'])): ?>
+                <h2>İlgili Sayfalar</h2>
+                <ul class="ilgili-sayfalar">
+                    <?php foreach ($ek['ilgili'] as $s): if (!isset($ilgili_adlar[$s])) continue; ?>
+                    <li><a href="<?= BASE_URL ?>detay/<?= htmlspecialchars($s) ?>"><?= htmlspecialchars($ilgili_adlar[$s]) ?></a></li>
+                    <?php endforeach; ?>
+                    <li><a href="<?= BASE_URL ?>tup-bebek-fiyatlari">Konya Tüp Bebek Fiyatları ve SGK Desteği</a></li>
+                    <li><a href="<?= BASE_URL ?>kisirlik-tedavisi">Konya Kısırlık (İnfertilite) Tedavisi</a></li>
+                </ul>
+                <?php endif; ?>
+
+                <p style="font-size:14px;color:#666;margin-top:20px;"><em>Bu sayfa genel bilgilendirme amaçlıdır; tanı ve tedavi için hekiminize başvurun. Son güncelleme: <?= date('d.m.Y', filemtime(__DIR__ . '/includes/tedavi-ek.php')) ?></em></p>
+            </div>
+            <?php endif; ?>
             
             
             <div class="appointment-callout">

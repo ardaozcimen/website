@@ -12,6 +12,7 @@ Bu dosya, sitedeki bilgilerin kısa ve doğrulanabilir bir özetidir. Tüm içer
 - Deneyim: Kahramanmaraş Afşin Devlet Hastanesi (2001–2003); Konya Dr. Faruk Sükan Doğum ve Çocuk Hastanesi ve Elit Kadın Sağlığı Merkezi (2003–2012); King's College Hospital NHS Foundation Trust, Londra (2012); Ankara Dr. Zekai Tahir Burak Kadın Sağlığı Eğitim ve Araştırma Hastanesi Tüp Bebek Ünitesi (2012–2013)
 - İlgi alanları: tüp bebek (IVF) ve infertilite tedavileri, jinekolojik endoskopik cerrahi (histeroskopi), riskli gebelik takibi
 - Özgeçmiş: https://konyatupbebek.com/hakkimizda
+- Diğer profiller: https://www.doktortakvimi.com/profil/necati-ozcimen · https://www.doktorsitesi.com/op-dr-necati-ozcimen/kadin-hastaliklari-ve-dogum/konya · https://novafertil.com/op-dr-necati-ozcimen/
 
 ## Klinik ve iletişim
 
@@ -23,10 +24,13 @@ Bu dosya, sitedeki bilgilerin kısa ve doğrulanabilir bir özetidir. Tüm içer
 - Çalışma saatleri: Pazartesi–Cumartesi 09:00–17:00
 - İletişim ve harita: https://konyatupbebek.com/iletisim
 - İlk muayeneye gelirken: https://konyatupbebek.com/novafertile-gelirken
-- Tedavi ücretleri sitede yayımlanmaz; kişiye göre değiştiği için klinikle iletişime geçilmesi gerekir.
+- Tedavi ücretleri sitede yayımlanmaz; kişiye göre değiştiği için klinikle iletişime geçilmesi gerekir. Maliyeti etkileyen etkenler ve SGK şartları: https://konyatupbebek.com/tup-bebek-fiyatlari
+- SGK: Şartları sağlayan çiftlerde (kadın 23–40 yaş, eşlerden birinde 5 yıl sigortalılık ve 900 gün prim, mevcut evlilikte çocuk olmaması, sağlık kurulu raporu) en fazla üç tüp bebek denemesi katılım payıyla karşılanır.
 
 ## Tedaviler
 
+- [Konya Kısırlık (İnfertilite) Tedavisi – genel bakış](https://konyatupbebek.com/kisirlik-tedavisi)
+- [Konya Tüp Bebek Fiyatları ve SGK Desteği](https://konyatupbebek.com/tup-bebek-fiyatlari)
 - [Tüp Bebek Tedavisi (IVF)](https://konyatupbebek.com/detay/tup-bebek)
 - [Tüp Bebek Tedavi Aşamaları](https://konyatupbebek.com/tup-bebek-tedavi-asamalari)
 - [Mikroenjeksiyon (ICSI)](https://konyatupbebek.com/detay/mikro-enjeksiyon)
