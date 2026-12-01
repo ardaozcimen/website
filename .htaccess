@@ -39,6 +39,7 @@ DirectoryIndex index.php
   # 1c. Eski WordPress adresleri -> yeni sayfalar (Search Console'da 404 görünen eski bağlantılar; bağlantı değeri korunur)
   RewriteRule ^(?:kisirlik-nedenleri/kadina-bagli-kisirlik-nedenleri/)?polikistik-over-pcos-nedir/?$ /detay/pcos [R=301,L,NC]
   RewriteRule ^tedaviye-yonelik-teknikler/ngs-kapsamli-kromozom-taramasi/?$ /detay/genetik-tup-bebek [R=301,L,NC]
+  RewriteRule ^tup-bebek-tedavisi/?$ /detay/tup-bebek [R=301,L,NC]
   RewriteRule ^(?:tedaviler|tedaviye-yonelik-teknikler|kisirlik-nedenleri/(?:kadina|erkege|erkek)-bagli-kisirlik-nedenleri)/([a-z0-9-]+?)(?:-[0-9])?/?$ /detay/$1 [R=301,L,NC]
   #     WordPress'ten kalan arşiv/teknik adresler artık yok: 410 (kalıcı olarak kaldırıldı) -> Google dizinden daha hızlı çıkarır
   RewriteRule ^(?:category|author|feed|wp-json|wp-content|wp-includes|wp-admin|wp-login\.php|xmlrpc\.php)(?:/|$) - [G,L,NC]
