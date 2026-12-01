@@ -64,6 +64,13 @@ function seo_site_graph()
         'https://www.instagram.com/necatiozcimendr/',
         'https://www.youtube.com/@op.dr.necatiozcimen8399',
     ];
+    // Doktorun diğer sitelerdeki profilleri (varlık eşleştirmesi / GEO)
+    $doctor_same_as = array_merge($same_as, [
+        'https://www.doktortakvimi.com/profil/necati-ozcimen',
+        'https://www.doktorsitesi.com/op-dr-necati-ozcimen/kadin-hastaliklari-ve-dogum/konya',
+        'https://novafertil.com/op-dr-necati-ozcimen/',
+        'https://www.google.com/maps?cid=13151980318173990660',
+    ]);
 
     return [
         [
@@ -119,8 +126,14 @@ function seo_site_graph()
             'knowsAbout' => [
                 'Tüp bebek (IVF)', 'Mikroenjeksiyon (ICSI)', 'Aşılama (IUI)', 'Embriyo dondurma',
                 'Genetik tanılı tüp bebek (PGT)', 'İnfertilite', 'Histeroskopi', 'Riskli gebelik takibi',
+                'Kısırlık tedavisi', 'Yumurta dondurma', 'Endometriozis', 'Polikistik over sendromu',
             ],
-            'sameAs' => $same_as,
+            'hasCredential' => [
+                ['@type' => 'EducationalOccupationalCredential', 'credentialCategory' => 'Tıp Doktoru', 'recognizedBy' => ['@type' => 'CollegeOrUniversity', 'name' => 'İstanbul Üniversitesi Çapa Tıp Fakültesi']],
+                ['@type' => 'EducationalOccupationalCredential', 'credentialCategory' => 'Kadın Hastalıkları ve Doğum Uzmanlığı', 'recognizedBy' => ['@type' => 'Hospital', 'name' => 'Ankara Dr. Zekai Tahir Burak Kadın Sağlığı Eğitim ve Araştırma Hastanesi']],
+            ],
+            'workLocation' => ['@id' => $clinic_id],
+            'sameAs' => $doctor_same_as,
         ],
         [
             '@type' => 'WebSite',
@@ -212,5 +225,27 @@ function seo_indexnow(array $paths)
     $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
     return $code >= 200 && $code < 300;
+}
+
+/** Birleştirilmiş (yönlendirilen) blog yazılarının listesi: kaynak slug => hedef */
+function seo_blog_birlesik()
+{
+    static $map = null;
+    if ($map === null) {
+        $f = __DIR__ . '/blog-birlestirme.php';
+        $map = file_exists($f) ? (include $f) : [];
+    }
+    return $map;
+}
+
+/** SQL için "slug NOT IN (...)" koşulu (değerler sabit dosyadan gelir, yine de tırnaklanır) */
+function seo_blog_gizli_sql($kolon = 'b.slug')
+{
+    $map = seo_blog_birlesik();
+    if (empty($map)) {
+        return '1=1';
+    }
+    $q = array_map(function ($s) { return "'" . str_replace("'", "''", $s) . "'"; }, array_keys($map));
+    return $kolon . ' NOT IN (' . implode(',', $q) . ')';
 }
 

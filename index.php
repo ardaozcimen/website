@@ -6,6 +6,21 @@ $seo_title = 'Konya Tüp Bebek Merkezi | Op. Dr. Necati Özçimen';
 $seo_desc = "Konya Meram'da tüp bebek (IVF), mikroenjeksiyon, aşılama ve embriyo dondurma. Op. Dr. Necati Özçimen ile kişiye özel kısırlık tedavisi. Randevu: 0332 323 51 51";
 $canonical_path = '/';
 
+// Ana sayfa: Konya'ya özgü sık sorulan sorular (görünür içerik + FAQPage şeması; yapay zekâ cevap motorları için net bilgiler)
+$ana_sss = [
+    ["Konya'da tüp bebek tedavisi nerede yapılıyor?", "Op. Dr. Necati Özçimen, tüp bebek ve kısırlık tedavilerini Konya Meram'daki Novafertil Konya Tüp Bebek Merkezi'nde (Ateşbaz-ı Veli Mh. Yeni Meram Cd. No:75) uygulamaktadır. Randevu için 0332 323 51 51 numaralı telefon kullanılabilir."],
+    ["Op. Dr. Necati Özçimen kimdir?", "Op. Dr. Necati Özçimen, 1996'da İstanbul Üniversitesi Çapa Tıp Fakültesi'nden mezun olmuş, kadın hastalıkları ve doğum uzmanlığını 2001'de Ankara Zekai Tahir Burak Kadın Sağlığı Eğitim ve Araştırma Hastanesi'nde tamamlamış bir kadın hastalıkları ve doğum uzmanıdır. 2012'de Londra King's College Hospital'da, 2012–2013'te Zekai Tahir Burak Hastanesi Tüp Bebek Ünitesi'nde çalışmış; Konya'da tüp bebek ve kısırlık tedavileri alanında hizmet vermektedir."],
+    ["Konya'da tüp bebek tedavisi SGK tarafından karşılanıyor mu?", "Kadının 23–40 yaş aralığında olması, eşlerden birinin 5 yıl sigortalılık ve 900 gün prim şartını sağlaması, mevcut evlilikte çocuk olmaması ve sağlık kurulu raporu gibi şartları taşıyan çiftlerde en fazla üç deneme SGK tarafından katılım payıyla karşılanır."],
+    ["Tüp bebek için ilk muayeneye ne zaman gelinmeli?", "Kadının adetinin ilk günü merkezi araması ve adetin 2.–4. günü sabahı muayeneye gelmesi önerilir. Önceki tahlil ve raporların getirilmesi değerlendirmeyi hızlandırır."],
+];
+$page_schema = [[
+    '@type' => 'FAQPage',
+    '@id' => 'https://konyatupbebek.com/#sss',
+    'mainEntity' => array_map(function ($qa) {
+        return ['@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $qa[1]]];
+    }, $ana_sss),
+]];
+
 include 'includes/header.php'; 
 include 'includes/sidebar.php'; 
 ?>
@@ -224,11 +239,11 @@ document.addEventListener("DOMContentLoaded", function() {
         <h2 class="section-title">Güncel Blog Yazıları</h2>
         
         <div class="blog-slider-container">
-            <button class="slider-btn prev-btn" onclick="moveBlogSlider(-1)">❮</button>
+            <button class="slider-btn prev-btn" onclick="moveBlogSlider(-1)" aria-label="Önceki yazılar">❮</button>
             <div class="blog-wrapper" id="blogWrapper">
                 <?php
                 // Ana sayfada yalnızca en yeni 12 yazı (sayfa hızı); her adres bir kez
-                $stmt = $db->query("SELECT b.* FROM blogs b JOIN (SELECT MIN(id) AS id FROM blogs GROUP BY slug) f ON f.id = b.id ORDER BY b.created_at DESC, b.id DESC LIMIT 12");
+                $stmt = $db->query("SELECT b.* FROM blogs b JOIN (SELECT MIN(id) AS id FROM blogs GROUP BY slug) f ON f.id = b.id WHERE " . seo_blog_gizli_sql() . " ORDER BY b.created_at DESC, b.id DESC LIMIT 12");
                 $blogs = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 if (count($blogs) > 0) {
                     foreach ($blogs as $blog) {
@@ -249,7 +264,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 }
                 ?>
             </div>
-            <button class="slider-btn next-btn" onclick="moveBlogSlider(1)">❯</button>
+            <button class="slider-btn next-btn" onclick="moveBlogSlider(1)" aria-label="Sonraki yazılar">❯</button>
         </div>
     </div>
 </section>
@@ -278,6 +293,13 @@ document.addEventListener("DOMContentLoaded", function() {
 <section id="sss" class="section-padding bg-light" style="text-align: center;">
     <div class="container">
         <h2 class="section-title">Sıkça Sorulan Sorular</h2>
+        <div class="ana-sss" style="max-width:860px;margin:0 auto 10px;text-align:left;">
+            <?php foreach ($ana_sss as $qa): ?>
+            <h3 style="font-size:19px;margin:22px 0 8px;"><?= htmlspecialchars($qa[0]) ?></h3>
+            <p style="margin:0;"><?= htmlspecialchars($qa[1]) ?></p>
+            <?php endforeach; ?>
+            <p style="margin-top:22px;">Kısırlığın nedenleri ve tedavi seçenekleri için <a href="<?= BASE_URL ?>kisirlik-tedavisi">Konya kısırlık tedavisi</a>, maliyet ve SGK şartları için <a href="<?= BASE_URL ?>tup-bebek-fiyatlari">tüp bebek fiyatları ve SGK</a> sayfalarına bakabilirsiniz.</p>
+        </div>
         <p class="section-subtitle">Tüp bebek ve kadın hastalıkları hakkında merak ettiğiniz tüm soruların cevapları için SSS sayfamızı ziyaret edebilirsiniz.</p>
         <a href="<?= BASE_URL ?>sss" class="btn-primary" style="display: inline-block; margin-top: 20px;">Tüm Soruları Göster</a>
     </div>

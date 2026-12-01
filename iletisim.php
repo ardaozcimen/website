@@ -1,7 +1,7 @@
 <?php 
 // SEO verilerini header'dan önce tanımlıyoruz
-$seo_title = 'İletişim - Op. Dr. Necati Özçimen | Konya Tüp Bebek Merkezi';
-$seo_desc = 'Op. Dr. Necati Özçimen ile iletişime geçin. Konya Novafertil Tüp Bebek Merkezi adres, telefon ve e-posta bilgileri ile harita üzerindeki konumu.';
+$seo_title = 'İletişim ve Randevu | Op. Dr. Necati Özçimen – Konya Tüp Bebek';
+$seo_desc = "Op. Dr. Necati Özçimen'e randevu: Novafertil Konya Tüp Bebek Merkezi, Yeni Meram Cd. No:75 Meram/Konya. Telefon, WhatsApp, çalışma saatleri ve yol tarifi.";
 
 include 'includes/header.php'; 
 include 'includes/sidebar.php'; 
@@ -67,6 +67,30 @@ include 'includes/sidebar.php';
                 </div>
 
             </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding bg-white">
+    <div class="container single-page-content">
+        <div class="content-box">
+            <h2>Op. Dr. Necati Özçimen'e nasıl randevu alınır?</h2>
+            <p>Op. Dr. Necati Özçimen, Konya Meram'da bulunan <strong>Novafertil Konya Tüp Bebek Merkezi</strong>'nde hasta kabul etmektedir. Randevu için <a href="tel:+903323235151">0332 323 51 51</a> numaralı telefonu arayabilir veya sayfanın sağ alt köşesindeki WhatsApp düğmesinden yazabilirsiniz. Çalışma saatleri Pazartesi–Cumartesi 09.00–17.00 arasıdır.</p>
+
+            <h2>İlk muayeneye ne zaman gelinmeli?</h2>
+            <p>Tüp bebek veya kısırlık değerlendirmesi için kadının adetinin ilk günü merkezi araması ve adetin 2., 3. ya da 4. günü sabahı muayeneye gelmesi önerilir; bu günlerde hormon testleri ve ultrason değerlendirmesi birlikte yapılabilir. Daha önce yapılmış sperm tahlili, hormon testleri, rahim filmi ve önceki tedavilere ait raporlarınızı yanınızda getirmeniz değerlendirmeyi hızlandırır. Ayrıntılar için <a href="<?= BASE_URL ?>novafertile-gelirken">Novafertil'e Gelirken</a> sayfasına bakabilirsiniz.</p>
+
+            <h2>Kliniğe nasıl ulaşılır?</h2>
+            <p>Klinik, Meram ilçesinde Ateşbaz-ı Veli Mahallesi, Yeni Meram Caddesi No:75 adresindedir. Haritadaki <a href="https://www.google.com/maps/dir/?api=1&amp;destination=37.8628455,32.4493335" target="_blank" rel="noopener">yol tarifi</a> bağlantısıyla bulunduğunuz yerden kliniğe navigasyon başlatabilirsiniz. Konya dışından gelecek hastaların, tedavi takvimini planlamak için önceden telefonla bilgi alması önerilir.</p>
+
+            <h2>Hangi konularda başvurabilirsiniz?</h2>
+            <ul>
+                <li><a href="<?= BASE_URL ?>detay/tup-bebek">Tüp bebek (IVF)</a>, <a href="<?= BASE_URL ?>detay/mikro-enjeksiyon">mikroenjeksiyon (ICSI)</a> ve <a href="<?= BASE_URL ?>detay/asilama">aşılama</a></li>
+                <li><a href="<?= BASE_URL ?>kisirlik-tedavisi">Kadın ve erkek kısırlığının değerlendirilmesi</a></li>
+                <li><a href="<?= BASE_URL ?>detay/yumurta-dondurma">Yumurta</a>, <a href="<?= BASE_URL ?>detay/sperm-dondurma">sperm</a> ve <a href="<?= BASE_URL ?>detay/embriyo-dondurma">embriyo dondurma</a></li>
+                <li>Histeroskopi, gebelik takibi ve riskli gebelikler</li>
+            </ul>
+            <p>Tedavi maliyeti ve SGK şartları hakkında bilgi için <a href="<?= BASE_URL ?>tup-bebek-fiyatlari">Tüp Bebek Fiyatları ve SGK</a> sayfasını inceleyebilirsiniz.</p>
         </div>
     </div>
 </section>

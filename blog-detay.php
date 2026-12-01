@@ -6,6 +6,15 @@ require_once 'includes/seo.php';
 $blog_slug = isset($_GET['slug']) ? $_GET['slug'] : '';
 $blog_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
+// Birleştirilen (tekrar eden) yazılar kalıcı olarak ana yazıya / ilgili sayfaya yönlenir
+$birlesik = seo_blog_birlesik();
+if ($blog_slug !== '' && isset($birlesik[$blog_slug]) && php_sapi_name() !== 'cli') {
+    $hedef = $birlesik[$blog_slug];
+    $hedef = ($hedef[0] === '/') ? ltrim($hedef, '/') : 'blog/' . $hedef;
+    header('Location: ' . BASE_URL . $hedef, true, 301);
+    exit;
+}
+
 if (!empty($blog_slug)) {
     $stmt = $db->prepare("SELECT * FROM blogs WHERE slug = ? ORDER BY id ASC LIMIT 1");
     $stmt->execute([$blog_slug]);
