@@ -62,7 +62,7 @@ include 'includes/sidebar.php';
                     <div class="icon">🕒</div>
                     <div class="text">
                         <h4>Çalışma Saatleri</h4>
-                        <p>Pazartesi - Cumartesi: 09.00 - 17.00<br>Pazar: Kapalı</p>
+                        <p>Pazartesi - Cuma: 08.00 - 17.00<br>Cumartesi: 08.00 - 16.00<br>Pazar: Kapalı</p>
                     </div>
                 </div>
 
@@ -75,7 +75,7 @@ include 'includes/sidebar.php';
     <div class="container single-page-content">
         <div class="content-box">
             <h2>Op. Dr. Necati Özçimen'e nasıl randevu alınır?</h2>
-            <p>Op. Dr. Necati Özçimen, Konya Meram'da bulunan <strong>Novafertil Konya Tüp Bebek Merkezi</strong>'nde hasta kabul etmektedir. Randevu için <a href="tel:+903323235151">0332 323 51 51</a> numaralı telefonu arayabilir veya sayfanın sağ alt köşesindeki WhatsApp düğmesinden yazabilirsiniz. Çalışma saatleri Pazartesi–Cumartesi 09.00–17.00 arasıdır.</p>
+            <p>Op. Dr. Necati Özçimen, Konya Meram'da bulunan <strong>Novafertil Konya Tüp Bebek Merkezi</strong>'nde hasta kabul etmektedir. Randevu için <a href="tel:+903323235151">0332 323 51 51</a> numaralı telefonu arayabilir veya sayfanın sağ alt köşesindeki WhatsApp düğmesinden yazabilirsiniz. Çalışma saatleri hafta içi 08.00–17.00, cumartesi 08.00–16.00 arasıdır; pazar günü kapalıdır.</p>
 
             <h2>İlk muayeneye ne zaman gelinmeli?</h2>
             <p>Tüp bebek veya kısırlık değerlendirmesi için kadının adetinin ilk günü merkezi araması ve adetin 2., 3. ya da 4. günü sabahı muayeneye gelmesi önerilir; bu günlerde hormon testleri ve ultrason değerlendirmesi birlikte yapılabilir. Daha önce yapılmış sperm tahlili, hormon testleri, rahim filmi ve önceki tedavilere ait raporlarınızı yanınızda getirmeniz değerlendirmeyi hızlandırır. Ayrıntılar için <a href="<?= BASE_URL ?>novafertile-gelirken">Novafertil'e Gelirken</a> sayfasına bakabilirsiniz.</p>
